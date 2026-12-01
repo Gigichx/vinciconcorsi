@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { safeNext } from "../functions/_lib/util.js";
+import { validateRating } from "../functions/_lib/reviews.js";
 import { onRequestGet as startOauth } from "../functions/api/auth/google/start.js";
 
 const FALLBACK = "/?recensione=login#recensioni";
@@ -29,6 +30,15 @@ test("safeNext accetta i percorsi interni e ricade su quello di riserva", () => 
     "/\n/evil.example",
   ]) {
     assert.equal(safeNext(bad), FALLBACK, `accettato per errore: ${String(bad)}`);
+  }
+});
+
+test("la valutazione accetta solo 1–5 stelle intere", () => {
+  for (const good of [1, 2, 3, 4, 5, "4"]) {
+    assert.equal(validateRating(good).value, Number(good));
+  }
+  for (const bad of [undefined, "", null, 0, 6, 2.5, "abc"]) {
+    assert.equal(validateRating(bad).error, "rating", `accettato per errore: ${String(bad)}`);
   }
 });
 

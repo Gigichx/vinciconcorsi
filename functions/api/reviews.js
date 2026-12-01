@@ -9,6 +9,7 @@ import {
 
 const MESSAGES = {
   too_short: "Il testo è troppo breve: racconta l'esperienza in almeno 40 caratteri.",
+  rating: "Scegli una valutazione da 1 a 5 stelle.",
   too_long: `Il testo supera i ${MAX_BODY} caratteri.`,
   too_many_photos: `Puoi allegare al massimo ${MAX_PHOTOS} foto.`,
   too_large: "Le foto sono troppo pesanti: il limite è 5 MB ciascuna.",
@@ -75,8 +76,8 @@ export async function onRequestPost({ request, env }) {
 
   await env.DB.prepare(
     `INSERT INTO reviews
-      (id, google_sub, author_name, body, percorso, status, created_at)
-     VALUES (?, ?, ?, ?, ?, 'pending', ?)`,
+      (id, google_sub, author_name, body, percorso, rating, status, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)`,
   )
     .bind(
       id,
@@ -84,6 +85,7 @@ export async function onRequestPost({ request, env }) {
       session.name || "Utente Google",
       upload.value.body,
       upload.value.percorso,
+      upload.value.rating,
       now,
     )
     .run();

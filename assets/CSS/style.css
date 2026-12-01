@@ -1,5 +1,5 @@
 /* =========================================================
-   Vinciconcorsi — anteprima
+   Vinciconcorsi — stile del sito
    Direzione: avorio caldo, antracite, vermiglio, verde WhatsApp
    ========================================================= */
 
@@ -383,9 +383,9 @@ svg {
   color: var(--vermilion-deep);
 }
 
-/* ---------- Barra anteprima + header ---------- */
+/* ---------- Barra superiore + header ---------- */
 
-.preview-bar {
+.page-bar {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -400,7 +400,7 @@ svg {
   text-transform: uppercase;
 }
 
-.preview-dot {
+.page-bar-dot {
   width: 5px;
   height: 5px;
   flex: 0 0 5px;
@@ -660,97 +660,6 @@ svg {
   color: var(--vermilion-deep);
 }
 
-/* Indice dei percorsi */
-
-.hero-index {
-  margin-top: var(--space-5);
-  padding-top: var(--space-3);
-  border-top: 2px solid var(--ink);
-}
-
-.hero-index-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.55rem;
-}
-
-.hero-index-title {
-  color: var(--ink-faint);
-  font-size: 0.74rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.hero-index-mark {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  color: var(--vermilion);
-}
-
-.hero-index-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  list-style: none;
-}
-
-.hero-index-list a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: baseline;
-  height: 100%;
-  gap: 0.65rem;
-  padding: 0.95rem 1.2rem 0.95rem 0;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.hero-index-list li + li a {
-  padding-left: 1.2rem;
-  border-left: 1px solid var(--rule);
-}
-
-.hero-index-num {
-  color: var(--vermilion-deep);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.hero-index-name {
-  font-family: var(--display);
-  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-}
-
-.hero-index-list .i-arrow {
-  width: 13px;
-  height: 13px;
-  color: var(--ink-faint);
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.hero-index-list a:hover,
-.hero-index-list a:focus-visible {
-  color: var(--vermilion-deep);
-}
-
-.hero-index-list a:hover .i-arrow,
-.hero-index-list a:focus-visible .i-arrow {
-  color: var(--vermilion-deep);
-  transform: translate(2px, -2px);
-}
-
 .hero-foot {
   display: flex;
   flex-wrap: wrap;
@@ -817,7 +726,7 @@ svg {
 .path-row {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(36px, 4vw, 58px) 96px minmax(0, 1fr) minmax(150px, auto);
+  grid-template-columns: clamp(36px, 4vw, 58px) minmax(0, 1fr) minmax(150px, auto);
   align-items: center;
   gap: clamp(1rem, 2.2vw, 2.2rem);
   padding: clamp(1.3rem, 2.4vw, 2rem) 0;
@@ -840,24 +749,6 @@ svg {
   color: var(--ink-faint);
   font-size: 0.74rem;
   letter-spacing: 0.14em;
-}
-
-.path-sign {
-  display: grid;
-  width: 96px;
-  height: 96px;
-  place-items: center;
-  border: 1px solid var(--rule-strong);
-  color: var(--vermilion);
-  transition:
-    background-color 0.35s ease,
-    color 0.35s ease,
-    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.path-sign svg {
-  width: 62px;
-  height: 62px;
 }
 
 .path-body {
@@ -904,12 +795,6 @@ svg {
 @media (hover: hover) {
   .path-row:hover::after {
     width: 100%;
-  }
-
-  .path-row:hover .path-sign {
-    background: var(--vermilion);
-    color: var(--paper);
-    transform: rotate(-3deg);
   }
 
   .path-row:hover .path-name {
@@ -1531,156 +1416,200 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
 
 /* ---------- 05 · Recensioni ---------- */
 
-/* Larghezza della scheda: misura da testo, non più ricavata dall'altezza
-   della finestra. Prima accorciare la scheda la stringeva, così il testo
-   andava a capo prima e si tagliava. */
-.section-reviews {
-  --review-w: clamp(19rem, 26vw, 22rem);
+/* Riepilogo: media delle recensioni verificate, stelle e invito a scrivere.
+   La banda esiste anche senza voto (la CTA resta), ma il numero compare solo
+   quando c'è almeno una recensione approvata con stelle. */
+.reviews-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--rule);
+  margin-bottom: var(--space-5);
 }
 
-/* Due righe: la fila e i comandi. Le frecce occupano la stessa cella della
-   fila e si centrano sulla sua altezza, non su quella dei comandi. */
-.reviews {
-  position: relative;
-  display: grid;
+.reviews-score {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
 }
 
-.reviews-viewport,
-.reviews-controls {
-  grid-column: 1;
-}
-
-/* Senza JavaScript la fila si scorre a mano, con lo snap del CSS. */
-.reviews-viewport {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.reviews-viewport::-webkit-scrollbar {
+.reviews-score[hidden] {
   display: none;
 }
 
-.reviews-viewport:focus-visible {
-  outline: 2px solid var(--vermilion);
-  outline-offset: 4px;
+.reviews-score-value {
+  margin: 0;
+  font-family: var(--editorial);
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
 }
 
-.reviews-track {
-  position: relative;
+.reviews-score-body {
+  display: grid;
+  gap: 6px;
+}
+
+.reviews-stars {
+  margin: 0;
+  color: var(--vermilion);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+.reviews-stars .is-off {
+  color: var(--rule-strong);
+}
+
+.reviews-score-label {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reviews-summary-cta {
   display: flex;
-  align-items: stretch;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+}
+
+.reviews-summary-cta .fineprint {
+  max-width: 30ch;
+  margin: 0;
+}
+
+/* Griglia: tre colonne quando c'è spazio, poi due e una. Le schede di una
+   riga hanno la stessa altezza; il testo oltre sette righe si taglia. */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
+  align-items: stretch;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Spazi ai due lati del binario: da 861px la diapositiva attiva sta al centro
-   e le laterali si intravedono ai bordi. Il gap del binario entra nel conto,
-   così la prima e l'ultima si fermano davvero al centro. Sotto 861px non
-   esistono, altrimenti lascierebbero 24px di vuoto prima della prima scheda. */
-@media (min-width: 861px) {
-  .reviews-track::before,
-  .reviews-track::after {
-    content: "";
-    flex: 0 0 max(var(--space-5), calc((100% - var(--review-w)) / 2 - var(--space-4)));
+.reviews-grid > li {
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.review {
-  display: flex;
-  flex: 0 0 var(--review-w);
-  scroll-snap-align: center;
-  transform-origin: 50% 50%;
-}
-
-/* Sotto 861px la scheda è larga quanto la colonna di testo (100% del
-   contenitore): niente 100vw, che sui telefoni può superare la larghezza
-   visibile e allargare la scheda oltre il bordo. */
-@media (max-width: 860px) {
-  .review {
-    flex: 0 0 100%;
-    min-width: 0;
+@media (max-width: 719px) {
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Solo con lo script: le laterali sono cliccabili e portano al centro. */
-@media (min-width: 861px) {
-  .reviews.is-focus .review:not(.is-active) {
-    cursor: pointer;
-  }
-}
-
-/* Scheda verticale più bassa del 9:16: foto in alto, testo al centro, firma
-   in basso. L'altezza minima dà presenza, ma è il contenuto a decidere:
-   nessun testo viene tagliato per riempire un rapporto fisso. */
+/* Scheda: altezza uniforme nella riga, testo tagliato con «Leggi tutto». */
 .review-card {
   display: flex;
-  width: 100%;
-  min-height: clamp(21rem, 52vh, 27rem);
-  min-height: clamp(21rem, 52svh, 27rem);
+  height: 100%;
+  min-width: 0;
   flex-direction: column;
   gap: var(--space-3);
   margin: 0;
-  padding: clamp(1.05rem, 1.8vw, 1.5rem);
-  overflow: hidden;
+  padding: clamp(1.2rem, 2vw, 1.55rem);
   border: 1px solid var(--rule);
   border-radius: 18px;
   background: var(--paper-2);
-  transition: border-color 0.3s ease;
 }
 
-.review.is-active .review-card {
-  border-color: var(--rule-strong);
+.review-static {
+  background: var(--paper);
+}
+
+.review-card-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.review-avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--vermilion);
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.review-identity {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .review-mark {
   color: var(--vermilion);
   font-family: var(--editorial);
-  font-size: 2.4rem;
+  font-size: 2.2rem;
   font-style: italic;
-  line-height: 0.6;
+  line-height: 0.55;
 }
 
 .review-quote {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 10;
-  overflow: hidden;
   margin: 0;
   font-family: var(--editorial);
-  font-size: clamp(0.98rem, 0.35vw + 0.85rem, 1.12rem);
+  font-size: clamp(0.98rem, 0.35vw + 0.85rem, 1.1rem);
   font-style: italic;
-  line-height: 1.45;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-/* Le recensioni firmate si leggono per intero nella scheda: il testo fornito
-   dal cliente non si taglia, nemmeno su schermi stretti. Il limite di righe
-   resta solo per le recensioni inviate dal pubblico, che hanno «Leggi tutto». */
-.review:not(.review-user) .review-quote {
-  display: block;
-  overflow: visible;
-}
-
-/* Con le foto lo spazio per il testo si riduce: il resto si legge nella
-   finestra completa aperta da «Leggi tutto». */
-.review-card:has(.review-photos) .review-quote {
-  -webkit-line-clamp: 7;
-}
-
-/* Il paragrafo interno non deve aggiungere margini né bloccare il taglio. */
 .review-quote p {
-  display: inline;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
   margin: 0;
+}
+
+.review-more {
+  align-self: flex-start;
+  margin-top: -0.4rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--vermilion-deep);
+  font-family: var(--display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.review-more:hover,
+.review-more:focus-visible {
+  color: var(--ink);
 }
 
 .review-meta {
   display: grid;
-  gap: var(--space-1);
+  gap: 4px;
   margin-top: auto;
-  padding-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--rule);
 }
 
@@ -1689,255 +1618,32 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  margin: 0;
 }
 
 .review-role {
   color: var(--ink-faint);
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   line-height: 1.5;
   text-transform: uppercase;
 }
 
-/* Terza scheda: la chiusura del carosello, non un esito. Fondo navy, frase
-   breve, azione WhatsApp e una riga piccola sul giudizio della commissione. */
-.review-card-dark {
-  border-color: transparent;
-  background: var(--ink);
-  color: var(--on-dark);
-}
-
-/* La chiusura resta in colonna anche da 861px: non ha citazione né firma. Il
-   blocco sta al centro dell'altezza che la scheda eredita dalla prima
-   recensione, così lo spazio in più si divide sopra e sotto. */
-.review-card-dark.review-close {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: var(--space-5);
-}
-
-/* La frase è il peso visivo della scheda: su due righe riempie l'altezza che
-   la diapositiva eredita dalla prima recensione. */
-.review-close-line {
-  max-width: 18ch;
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.2vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-
-.review-close-note {
-  align-self: stretch;
-  margin: 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--on-dark-rule);
-  color: var(--on-dark-soft);
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.reviews-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-}
-
-.reviews-count {
+.review-date {
   color: var(--ink-faint);
-  font-family: var(--editorial);
-  font-size: 0.95rem;
-  font-style: italic;
-  white-space: nowrap;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.reviews-dots {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reviews-dots[hidden] {
-  display: none;
-}
-
-.reviews-dots button {
-  display: flex;
-  width: clamp(28px, 5vw, 48px);
-  height: 24px;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.reviews-dots button::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--rule-strong);
-  transition:
-    background-color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.reviews-dots button[aria-current="true"]::before {
-  background: var(--vermilion);
-  transform: scaleY(2);
-}
-
-/* Frecce ai lati della fila, senza cerchi: solo il segno sopra un fondo carta
-   leggero, così restano visibili anche sulla scheda navy di chiusura. */
-.reviews-nav {
-  z-index: 2;
-  display: flex;
-  grid-area: 1 / 1;
-  align-self: center;
-  justify-content: space-between;
-  padding-inline: max(0px, calc((100% - var(--review-w)) / 2 - 3rem));
-  pointer-events: none;
-}
-
-.reviews-nav button {
-  display: grid;
-  width: 38px;
-  height: 46px;
-  padding: 0;
-  place-items: center;
-  border: 0;
-  border-radius: 2px;
-  background: rgba(255, 253, 248, 0.9);
-  box-shadow: 0 2px 12px rgba(13, 35, 80, 0.12);
-  color: var(--ink);
-  cursor: pointer;
-  opacity: 0.7;
-  pointer-events: auto;
-  transition:
-    opacity 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.reviews-nav button[hidden] {
-  display: none;
-}
-
-.reviews-nav button:hover,
-.reviews-nav button:focus-visible {
-  background: var(--paper);
-  color: var(--vermilion-deep);
-  opacity: 1;
-}
-
-.reviews-nav svg {
-  width: 22px;
-  height: 15px;
-}
-
-.section-reviews .fineprint {
-  margin-top: var(--space-4);
-}
-
-.reviews-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
-  justify-content: space-between;
-  margin-top: var(--space-4);
-}
-
-.reviews-foot .fineprint {
-  margin: 0;
-}
-
-.reviews-intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-2);
-}
-
-.reviews-intro .fineprint {
-  max-width: 34ch;
-  margin: 0;
-}
-
-/* Invito a scrivere dentro la scheda di chiusura, sotto WhatsApp. */
-.review-close-write {
-  align-self: flex-start;
-  padding: 0 0 2px;
-  border: 0;
-  border-bottom: 1px solid var(--on-dark-rule);
-  background: none;
-  color: var(--on-dark);
-  font-family: var(--body);
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-
-.review-close-write:hover {
-  border-color: var(--vermilion-light);
-  color: var(--vermilion-light);
-}
-
-/* Foto delle recensioni: una, due o tre, sempre dentro la scheda. */
-.review-photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  flex: 0 0 34%;
-  width: 100%;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 12px;
-  background: var(--rule);
-  cursor: zoom-in;
-}
-
-.review-photos img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.review-photos[data-count="1"] {
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-}
-
-.review-photos[data-count="2"] {
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr;
-}
-
-.review-photos[data-count="3"] img:first-child {
-  grid-row: span 2;
-}
-
+/* Badge di verifica: la recensione arriva da un account Google e passa dalla
+   moderazione, a differenza delle testimonianze già in pagina. */
 .review-badge {
   display: inline-flex;
-  align-items: center;
   gap: 6px;
+  align-items: center;
   color: var(--wa-deep);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1951,114 +1657,232 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   background: currentColor;
 }
 
-.review-more {
-  justify-self: start;
-  margin-top: 4px;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  background: none;
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 0.76rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* Finestre di lettura e invio */
-.review-modal {
-  width: min(600px, calc(100vw - 32px));
-  max-height: 86vh;
-  max-height: 86svh;
-  margin: auto;
-  padding: 0;
-  border: 1px solid var(--rule-strong);
-  border-radius: 18px;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.review-modal::backdrop {
-  background: rgba(13, 35, 80, 0.55);
-}
-
-.review-modal-inner {
-  position: relative;
-  max-height: inherit;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.review-modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+.review-photos {
   display: grid;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  place-items: center;
-  border: 1px solid var(--rule-strong);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 1.2rem;
-  line-height: 1;
-  cursor: pointer;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 
-.review-modal-kicker {
-  margin: 0 0 var(--space-2);
-  color: var(--vermilion-deep);
+.review-photos[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.review-photos[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.review-photos a {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--rule);
+}
+
+.review-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Finestra di lettura: si apre solo dalle schede il cui testo è tagliato. */
+.review-reader {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(86vh, 780px);
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.review-reader::backdrop {
+  background: rgb(13 35 80 / 0.55);
+}
+
+.review-reader-card {
+  display: flex;
+  max-height: inherit;
+  flex-direction: column;
+}
+
+.review-reader-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(1.2rem, 3vw, 1.7rem) clamp(1.2rem, 3vw, 1.7rem) 0;
+}
+
+.review-reader-title {
+  margin: 0.15rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  letter-spacing: -0.03em;
+}
+
+.review-reader-meta {
+  margin: 0.35rem 0 0;
+  color: var(--ink-faint);
   font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.review-reader-body {
+  overflow-y: auto;
+  padding: var(--space-4) clamp(1.2rem, 3vw, 1.7rem) clamp(1.2rem, 3vw, 1.7rem);
+}
+
+.review-reader-body .review-stars {
+  margin-bottom: var(--space-2);
+}
+
+.review-reader-quote {
+  margin: 0;
+  font-family: var(--editorial);
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.review-reader-quote p {
+  margin: 0;
+}
+
+.review-reader .review-photos {
+  margin-top: var(--space-4);
+}
+
+html.is-reading-review {
+  overflow: hidden;
+}
+
+/* Modulo in linea: nessuna finestra modale, il form resta nella sezione. */
+.reviews-form-panel {
+  margin-top: var(--space-5);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--rule-strong);
+  border-radius: 22px;
+  background: var(--paper-2);
+  scroll-margin-top: 96px;
+}
+
+.reviews-form-panel[hidden] {
+  display: none;
+}
+
+.reviews-form-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.reviews-form-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.review-kicker {
+  margin: 0 0 var(--space-1);
+  color: var(--vermilion-deep);
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.review-modal-name {
-  margin: 0 0 4px;
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+.reviews-form-close {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--body);
+  font-size: 0.8rem;
+  cursor: pointer;
 }
 
-.review-modal-role {
-  margin: 0 0 var(--space-4);
+.reviews-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 0.85fr);
+  min-width: 0;
+  gap: var(--space-5);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+.reviews-form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.reviews-form-aside {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.reviews-form-aside-label {
+  margin: 0;
   color: var(--ink-faint);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.review-modal-quote {
-  margin: 0 0 var(--space-4);
-  font-family: var(--editorial);
-  font-size: 1.14rem;
-  font-style: italic;
-  line-height: 1.5;
-  white-space: pre-line;
-}
-
-.review-modal-photos[hidden] {
-  display: none;
-}
-
-.review-modal-photos {
+/* Stelle del modulo: pulsanti veri, con stato radio per la tastiera. */
+.review-rating {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.review-modal-photos img {
-  display: block;
-  width: 100%;
-  height: 150px;
-  border-radius: 10px;
-  object-fit: cover;
+.review-rating legend {
+  padding: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.review-stars-picker {
+  display: flex;
+  gap: 2px;
+}
+
+.review-stars-picker button {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--rule-strong);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.review-stars-picker button.is-on {
+  color: var(--vermilion);
+}
+
+.review-stars-picker button:hover {
+  transform: translateY(-2px);
+}
+
+.review-stars-picker button:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
 }
 
 .review-form-lede,
@@ -2072,62 +1896,6 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
 .review-form-note {
   color: var(--ink-faint);
   font-size: 0.78rem;
-}
-
-/* Anteprima della scheda: il candidato vede come apparirà la recensione
-   prima di inviarla, con nome, percorso e testo. */
-.review-preview {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  background: var(--paper-2);
-}
-
-.review-preview-kicker {
-  color: var(--ink-faint);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.review-preview-quote {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-  margin: 0;
-  font-family: var(--editorial);
-  font-size: 0.98rem;
-  font-style: italic;
-  line-height: 1.4;
-}
-
-.review-preview-quote.is-empty {
-  color: var(--ink-faint);
-}
-
-.review-preview-meta {
-  display: grid;
-  gap: 2px;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--rule);
-}
-
-.review-preview-name {
-  font-family: var(--display);
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.review-preview-role {
-  color: var(--ink-faint);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .review-form-steps {
@@ -2181,14 +1949,10 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   font-weight: 800;
 }
 
-.review-form-grid {
-  display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-}
-
 .review-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 6px;
   font-size: 0.84rem;
   font-weight: 600;
@@ -2209,11 +1973,15 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
 }
 
 .review-field textarea {
+  min-width: 0;
   min-height: 150px;
   resize: vertical;
 }
 
 .review-field input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font-family: var(--body);
   font-size: 0.84rem;
   font-weight: 400;
@@ -2318,58 +2086,106 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   cursor: pointer;
 }
 
-/* Telefono: frecce dentro il margine della scheda, form più corto. */
-@media (max-width: 860px) {
-  .reviews-nav {
-    padding-inline: 3px;
+/* Anteprima: la stessa scheda che comparirà nella griglia dopo il controllo. */
+.review-preview {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.review-preview-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.review-preview-name {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.review-preview-stars {
+  display: block;
+  min-height: 1em;
+  color: var(--vermilion);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.review-preview-stars .is-off {
+  color: var(--rule-strong);
+}
+
+.review-preview-quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--editorial);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.review-preview-quote.is-empty {
+  color: var(--ink-faint);
+}
+
+.review-preview-role {
+  color: var(--ink-faint);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reviews-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+}
+
+.reviews-foot .fineprint {
+  margin: 0;
+}
+
+@media (max-width: 899px) {
+  .reviews-form-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .reviews-nav button {
-    width: 30px;
-    height: 44px;
-  }
-
-  .reviews-nav svg {
-    width: 18px;
-    height: 12px;
-  }
-
-  /* Lo spazio laterale tiene le frecce fuori dal testo. */
-  .review-card {
-    padding-inline: 2.1rem;
+  .reviews-form-aside {
+    position: static;
   }
 }
 
-@media (max-width: 600px) {
-  .review-modal {
-    width: calc(100vw - 16px);
-    max-height: 92svh;
+@media (max-width: 719px) {
+  .reviews-summary {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .review-modal-inner {
-    padding: 1.25rem 1.1rem 1.5rem;
-  }
-
-  .review-modal-name {
-    font-size: 1.35rem;
-  }
-
-  .review-form-grid {
-    gap: var(--space-3);
-    margin-top: var(--space-3);
+  .review-card {
+    padding: 1.15rem;
   }
 
   .review-field textarea {
-    min-height: 108px;
+    min-height: 120px;
   }
 
-  .review-form-lede {
-    font-size: 0.84rem;
-  }
-
-  .review-form-steps {
-    margin-bottom: var(--space-3);
-    font-size: 0.8rem;
+  .reviews-form-panel {
+    padding: 1.1rem;
   }
 }
 
@@ -3123,28 +2939,15 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
     animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.36s both;
   }
 
-  html.motion-on .hero-index {
-    animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
-  }
+  
 }
 
 /* ---------- Adattamenti ---------- */
 
 @media (max-width: 1150px) {
-  /* Quattro percorsi e quattro gruppi su due righe, con i filetti coerenti. */
-  .hero-index-list,
+  /* Quattro gruppi su due righe, con i filetti coerenti. */
   .community-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero-index-list li:nth-child(3) a {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .hero-index-list li:nth-child(3) a,
-  .hero-index-list li:nth-child(4) a {
-    border-top: 1px solid var(--rule);
   }
 
   .community-item:nth-child(3) {
@@ -3186,17 +2989,12 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   }
 
   .path-row {
-    grid-template-columns: 2.5rem 84px minmax(0, 1fr);
+    grid-template-columns: 2.5rem minmax(0, 1fr);
     row-gap: 0.7rem;
   }
 
-  .path-sign {
-    width: 84px;
-    height: 84px;
-  }
-
   .path-go {
-    grid-column: 3;
+    grid-column: 2;
     justify-content: flex-start;
     text-align: left;
   }
@@ -3518,11 +3316,11 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   }
 
   .path-row {
-    grid-template-columns: 1.6rem minmax(0, 1fr) 48px;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
     grid-template-areas:
-      "num name sign"
-      "desc desc desc"
-      "go go go";
+      "num name"
+      "desc desc"
+      "go go";
     gap: 0.6rem 0.85rem;
     padding: 1.3rem 0;
   }
@@ -3530,18 +3328,6 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   .path-num {
     grid-area: num;
     align-self: center;
-  }
-
-  .path-sign {
-    grid-area: sign;
-    width: 48px;
-    height: 48px;
-    align-self: start;
-  }
-
-  .path-sign svg {
-    width: 31px;
-    height: 31px;
   }
 
   .path-body {
@@ -3655,16 +3441,6 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
     max-width: none;
   }
 
-  .hero-index-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-index-list li + li a {
-    padding-left: 0;
-    border-top: 1px solid var(--rule);
-    border-left: 0;
-  }
-
   .router-form {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3694,7 +3470,7 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
     --section-y: 3.2rem;
   }
 
-  .preview-bar {
+  .page-bar {
     font-size: 0.74rem;
     letter-spacing: 0.08em;
     padding-block: 0.45rem;

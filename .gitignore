@@ -1,6 +1,7 @@
 # Screenshot e output locali delle verifiche
 artifacts/
 /freebuff-sites-build/
+.preview-shots/
 
 # Sviluppo locale Cloudflare
 node_modules/

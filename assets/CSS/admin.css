@@ -71,6 +71,12 @@
   font-weight: 700;
 }
 
+.admin-card-rating {
+  color: var(--vermilion, #b4341f);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
 .admin-card-meta {
   color: var(--ink-faint);
   font-size: 0.74rem;
