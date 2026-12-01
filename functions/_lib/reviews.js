@@ -6,6 +6,8 @@ export const PERCORSI = [
   "Altro",
 ];
 
+export const MIN_RATING = 1;
+export const MAX_RATING = 5;
 export const MIN_BODY = 40;
 export const MAX_BODY = 700;
 export const MAX_PHOTOS = 3;
@@ -25,6 +27,14 @@ export function validateBody(value) {
   if (body.length < MIN_BODY) return { error: "too_short" };
   if (body.length > MAX_BODY) return { error: "too_long" };
   return { value: body };
+}
+
+export function validateRating(value) {
+  const rating = Number(value);
+  if (!Number.isInteger(rating) || rating < MIN_RATING || rating > MAX_RATING) {
+    return { error: "rating" };
+  }
+  return { value: rating };
 }
 
 export function normalizePercorso(value) {
@@ -82,6 +92,9 @@ export async function readUploads(request) {
   const body = validateBody(form.get("body"));
   if (body.error) return { error: body.error };
 
+  const rating = validateRating(form.get("rating"));
+  if (rating.error) return { error: rating.error };
+
   const photos = form
     .getAll("photos")
     .filter((entry) => entry && typeof entry.arrayBuffer === "function");
@@ -104,6 +117,7 @@ export async function readUploads(request) {
     value: {
       body: body.value,
       percorso: normalizePercorso(form.get("percorso")),
+      rating: rating.value,
       photos: uploads,
     },
   };
@@ -143,6 +157,7 @@ export async function listReviews(env, status) {
     name: row.author_name,
     body: row.body,
     percorso: row.percorso || "",
+    rating: Number.isInteger(row.rating) ? row.rating : null,
     status: row.status,
     createdAt: row.created_at,
     decidedAt: row.decided_at,

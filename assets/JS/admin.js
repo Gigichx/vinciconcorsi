@@ -62,6 +62,14 @@ function card(review) {
 
   head.append(name, meta);
 
+  if (review.rating) {
+    const rating = document.createElement("span");
+    rating.className = "admin-card-rating";
+    rating.textContent = "★".repeat(review.rating);
+    rating.setAttribute("aria-label", `Valutazione: ${review.rating} su 5`);
+    head.append(rating);
+  }
+
   const body = document.createElement("p");
   body.className = "admin-card-body";
   body.textContent = review.body;

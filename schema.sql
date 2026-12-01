@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS reviews (
   author_name TEXT NOT NULL,
   body TEXT NOT NULL,
   percorso TEXT,
+  rating INTEGER CHECK (rating BETWEEN 1 AND 5),
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
   created_at TEXT NOT NULL,
   decided_at TEXT,
