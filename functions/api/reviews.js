@@ -90,10 +90,14 @@ export async function onRequestPost({ request, env }) {
     )
     .run();
 
+  /* R2 può non essere attivo sull'account: la recensione si salva lo stesso,
+     le foto vengono saltate e il client lo dice a chi ha scritto. */
+  const canStorePhotos = Boolean(env.FILES);
   const stored = [];
 
-  try {
-    for (const [position, photo] of upload.value.photos.entries()) {
+  if (canStorePhotos) {
+    try {
+      for (const [position, photo] of upload.value.photos.entries()) {
       const photoId = crypto.randomUUID();
       const key = `reviews/${id}/${photoId}.${photo.ext}`;
       await env.FILES.put(key, await photo.file.arrayBuffer(), {
@@ -101,33 +105,40 @@ export async function onRequestPost({ request, env }) {
       });
       stored.push({ key, photoId });
 
-      await env.DB.prepare(
-        `INSERT INTO review_photos
-          (id, review_id, object_key, content_type, position, created_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-      )
-        .bind(photoId, id, key, photo.type, position, now)
-        .run();
+        await env.DB.prepare(
+          `INSERT INTO review_photos
+            (id, review_id, object_key, content_type, position, created_at)
+           VALUES (?, ?, ?, ?, ?, ?)`,
+        )
+          .bind(photoId, id, key, photo.type, position, now)
+          .run();
+      }
+    } catch {
+      for (const item of stored) await env.FILES.delete(item.key).catch(() => {});
+      await env.DB.prepare("DELETE FROM review_photos WHERE review_id = ?")
+        .bind(id)
+        .run()
+        .catch(() => {});
+      await env.DB.prepare("DELETE FROM reviews WHERE id = ?")
+        .bind(id)
+        .run()
+        .catch(() => {});
+      return fail(
+        500,
+        "storage",
+        "Non siamo riusciti a salvare le foto. Riprova tra poco.",
+      );
     }
-  } catch {
-    for (const item of stored) await env.FILES.delete(item.key).catch(() => {});
-    await env.DB.prepare("DELETE FROM review_photos WHERE review_id = ?")
-      .bind(id)
-      .run()
-      .catch(() => {});
-    await env.DB.prepare("DELETE FROM reviews WHERE id = ?")
-      .bind(id)
-      .run()
-      .catch(() => {});
-    return fail(
-      500,
-      "storage",
-      "Non siamo riusciti a salvare le foto. Riprova tra poco.",
-    );
   }
 
-  return json(
-    { review: { id, status: "pending" } },
-    { status: 201, headers: { "cache-control": "no-store" } },
-  );
+  const payload = { review: { id, status: "pending" } };
+  if (!canStorePhotos && upload.value.photos.length) {
+    payload.warning =
+      "Recensione salvata senza le foto: l'archivio delle immagini non è ancora attivo. Se vuoi pubblicarle, scrivici su WhatsApp.";
+  }
+
+  return json(payload, {
+    status: 201,
+    headers: { "cache-control": "no-store" },
+  });
 }

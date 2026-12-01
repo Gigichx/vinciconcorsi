@@ -2,6 +2,8 @@ import { readSession } from "../../_lib/session.js";
 import { isAdmin } from "../../_lib/reviews.js";
 
 export async function onRequestGet({ params, request, env }) {
+  if (!env.FILES) return new Response("Non trovata.", { status: 404 });
+
   const row = await env.DB.prepare(
     `SELECT p.object_key, p.content_type, p.review_id, r.status
      FROM review_photos p

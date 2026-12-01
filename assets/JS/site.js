@@ -1,6 +1,6 @@
 import { routerKey, waMessages, whatsappNumber } from "./content.js?v=20261124-3";
 import { createWhatsAppUrl } from "./whatsapp.mjs";
-import { setupReviews } from "./reviews.js?v=20261201-2";
+import { setupReviews } from "./reviews.js?v=20261201-3";
 
 const root = document.documentElement;
 const prefersReducedMotion = () =>

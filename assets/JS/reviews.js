@@ -331,6 +331,7 @@ export async function setupReviews() {
   const gate = panel?.querySelector("[data-review-gate]");
   const form = panel?.querySelector("[data-review-form-el]");
   const success = panel?.querySelector("[data-review-success]");
+  const successNote = panel?.querySelector("[data-review-success-note]");
   const loginLink = panel?.querySelector("[data-review-login]");
   const logoutButton = panel?.querySelector("[data-review-logout]");
   const status = panel?.querySelector("[data-review-status]");
@@ -419,6 +420,10 @@ export async function setupReviews() {
     if (gate) gate.hidden = false;
     if (form) form.hidden = true;
     if (success) success.hidden = true;
+    if (successNote) {
+      successNote.textContent = "";
+      successNote.hidden = true;
+    }
     if (status) status.textContent = message || "";
   }
 
@@ -630,6 +635,10 @@ export async function setupReviews() {
         if (response.status === 201) {
           form.hidden = true;
           if (success) success.hidden = false;
+          if (successNote) {
+            successNote.textContent = payload.warning || "";
+            successNote.hidden = !payload.warning;
+          }
           if (status) status.textContent = "";
           form.reset();
           photos = [];

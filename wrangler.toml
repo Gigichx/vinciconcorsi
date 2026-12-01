@@ -5,16 +5,20 @@
 
 name = "vinciconcorsi"
 compatibility_date = "2025-11-01"
+pages_build_output_dir = "."
 
 [[d1_databases]]
 binding = "DB"
 database_name = "vinciconcorsi-reviews"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "9ce0d3fe-8e5f-4915-8c02-70ad8d734d97"
 
-[[r2_buckets]]
-binding = "FILES"
-bucket_name = "vinciconcorsi-reviews"
 
 # Le variabili (GOOGLE_CLIENT_ID, APP_ORIGIN, ADMIN_EMAILS) e i segreti
 # (GOOGLE_CLIENT_SECRET, SESSION_SECRET) si impostano nel progetto Pages.
+# R2: bucket "vinciconcorsi-reviews" da creare quando R2 è attivo sull'account;
+# poi riattivare il blocco [[r2_buckets]] qui sotto.
 # In locale vivono in .dev.vars, che non va committato.
+
+[vars]
+APP_ORIGIN = "https://vinciconcorsi.com"
+ADMIN_EMAILS = "vinciconcorsior@gmail.com"
