@@ -12,3 +12,12 @@ APP_ORIGIN=http://localhost:8788
 
 # Email Google autorizzate ad approvare le recensioni, separate da virgola.
 ADMIN_EMAILS=
+
+# Approvazione da Telegram (facoltativa). Senza token e chat ID il bot resta
+# spento e le recensioni si approvano da recensioni-admin.
+# Token del bot creato con @BotFather.
+TELEGRAM_BOT_TOKEN=
+# Chat ID autorizzati, separati da virgola.
+TELEGRAM_CHAT_ID=
+# Stringa casuale (openssl rand -hex 32), la stessa passata a setWebhook.
+TELEGRAM_WEBHOOK_SECRET=

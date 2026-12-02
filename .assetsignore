@@ -4,6 +4,7 @@
 .cloud-attachments
 functions
 tests
+scripts
 node_modules
 .wrangler
 .dev.vars

@@ -6,6 +6,7 @@ import {
   listReviews,
   readUploads,
 } from "../_lib/reviews.js";
+import { notifyNewReview } from "../_lib/telegram.js";
 
 const MESSAGES = {
   too_short: "Il testo è troppo breve: racconta l'esperienza in almeno 40 caratteri.",
@@ -27,7 +28,9 @@ export async function onRequestGet({ env }) {
   );
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
+
   if (!sameOrigin(request)) {
     return fail(403, "origin", "Origine non ammessa.");
   }
@@ -130,6 +133,20 @@ export async function onRequestPost({ request, env }) {
       );
     }
   }
+
+  /* La notifica Telegram non blocca mai l'invio: senza token non parte,
+     con Telegram irraggiungibile la recensione resta comunque in attesa. */
+  const notification = notifyNewReview(env, {
+    id,
+    name: session.name || "Utente Google",
+    percorso: upload.value.percorso,
+    rating: upload.value.rating,
+    body: upload.value.body,
+    photos: stored.length,
+  }).catch(() => {});
+
+  if (typeof context.waitUntil === "function") context.waitUntil(notification);
+  else await notification;
 
   const payload = { review: { id, status: "pending" } };
   if (!canStorePhotos && upload.value.photos.length) {

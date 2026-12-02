@@ -51,7 +51,7 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 - `assets/JS/site.js`: miglioramento progressivo — menu mobile accessibile, scorrimento fluido (Lenis), ingresso delle sezioni (GSAP, con fallback CSS), rigenerazione dei link WhatsApp dai contenuti.
 - `assets/JS/reviews.js`: griglia delle recensioni pubbliche con voto medio e schede di altezza uniforme, lettura completa in una finestra per i testi tagliati, accesso con Google, invio con valutazione e foto, anteprima della scheda.
 - Pagine dei corpi: hero, materiali, gruppo, video/social e contatto finale. Il blocco canali riusa il componente della homepage; i contenuti specifici del corpo sono gli unici a variare.
-- `functions/`: Cloudflare Pages Functions. Google OAuth (`/api/auth/*`), recensioni pubbliche e invio (`/api/reviews`), foto (`/api/photos/:id`), moderazione (`/api/admin/reviews`).
+- `functions/`: Cloudflare Pages Functions. Google OAuth (`/api/auth/*`), recensioni pubbliche e invio (`/api/reviews`), foto (`/api/photos/:id`), moderazione (`/api/admin/reviews`), notifica e approvazione da Telegram (`/api/telegram/webhook`).
 - `schema.sql`: tabelle D1 delle recensioni (testo, valutazione da 1 a 5, stato) e delle foto.
 - `wrangler.toml`: binding D1 e R2 per lo sviluppo e il deploy.
 - `recensioni-admin/index.html` + `assets/JS/admin.js`: pagina `noindex` per approvare, rifiutare o eliminare le recensioni.
@@ -122,6 +122,9 @@ Il sito va su Cloudflare Pages collegato al repository GitHub: i file statici re
    - `SESSION_SECRET` (segreto; genera con `openssl rand -hex 32`)
    - `APP_ORIGIN` (l'origine esatta del sito, per esempio `https://vinciconcorsi.pages.dev`, senza barra finale)
    - `ADMIN_EMAILS` (le email Google che possono approvare, separate da virgola)
+   - `TELEGRAM_BOT_TOKEN` (segreto, facoltativo)
+   - `TELEGRAM_CHAT_ID` (chat ID autorizzati, separati da virgola)
+   - `TELEGRAM_WEBHOOK_SECRET` (segreto, facoltativo)
 7. Fai un nuovo deploy. Il branch di produzione e i branch di anteprima hanno URL diversi: aggiungi entrambi gli URL tra i redirect Google e imposta `APP_ORIGIN` sull'origine che stai usando.
 
 Il form e la pagina di moderazione funzionano solo sull'hosting Cloudflare: su GitHub Pages restano le recensioni già nell'HTML e il pulsante di invio non trova le API.
@@ -129,6 +132,22 @@ Il form e la pagina di moderazione funzionano solo sull'hosting Cloudflare: su G
 ### Moderazione
 
 Apri `https://<progetto>.pages.dev/recensioni-admin/`, accedi con un'email presente in `ADMIN_EMAILS` e approva o rifiuta. Una recensione approvata compare nella homepage al caricamento successivo; una rifiutata o eliminata non è più visibile. La pagina è `noindex` ma raggiungibile da chi conosce l'indirizzo: i dati restano protetti dall'API, che risponde solo agli amministratori autenticati.
+
+### Approvazione da Telegram (facoltativa)
+
+Le nuove recensioni possono arrivare su un bot Telegram privato con i pulsanti **Approva** e **Rifiuta**. Senza le tre variabili qui sotto il bot resta spento e non cambia nulla: la moderazione resta in `recensioni-admin/`.
+
+1. Su Telegram apri **@BotFather**, invia `/newbot`, scegli un nome e uno username che finisca con `bot`; conserva il token.
+2. Apri il bot e premi **Start**, poi leggi il chat ID da `https://api.telegram.org/bot<token>/getUpdates` (campo `message.chat.id`).
+3. Nel progetto Pages aggiungi `TELEGRAM_BOT_TOKEN` (segreto), `TELEGRAM_CHAT_ID` (uno o più ID separati da virgola) e `TELEGRAM_WEBHOOK_SECRET` (segreto, `openssl rand -hex 32`). Fai un deploy.
+4. Registra il webhook dal terminale:
+
+   ```sh
+   TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... \
+   APP_ORIGIN=https://vinciconcorsi.com npm run telegram:webhook
+   ```
+
+5. Invia una recensione di prova: al bot arrivano nome, percorso, voto, un estratto e il link all'area riservata, con i due pulsanti. Il tocco aggiorna la recensione; se Telegram non risponde, resta in attesa e si approva da `recensioni-admin/`. Le foto non passano da Telegram.
 
 ### Checklist operativa (da fare)
 
@@ -160,6 +179,9 @@ Apri `https://<progetto>.pages.dev/recensioni-admin/`, accedi con un'email prese
    - `SESSION_SECRET` (segreto, genera con `openssl rand -hex 32`)
    - `APP_ORIGIN` (l'origine esatta del sito, per esempio `https://vinciconcorsi.pages.dev`, senza barra finale)
    - `ADMIN_EMAILS` (le email Google che moderano, separate da virgola)
+   - `TELEGRAM_BOT_TOKEN` (segreto, facoltativo)
+   - `TELEGRAM_CHAT_ID` (chat ID autorizzati, separati da virgola)
+   - `TELEGRAM_WEBHOOK_SECRET` (segreto, facoltativo)
 
 5. **Redeploy**, poi apri `/recensioni-admin/` con l'account in `ADMIN_EMAILS` e prova invio con Google, moderazione e rimozione. Completa i dati legali del titolare in `privacy/`.
 

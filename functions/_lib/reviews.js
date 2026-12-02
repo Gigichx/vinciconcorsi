@@ -165,3 +165,24 @@ export async function listReviews(env, status) {
   }));
 }
 
+/** Approva o rifiuta una recensione. Con onlyPending non tocca le già decise. */
+export async function setReviewStatus(
+  env,
+  id,
+  status,
+  decidedBy,
+  { onlyPending = false } = {},
+) {
+  if (status !== "approved" && status !== "rejected") return false;
+
+  const query = onlyPending
+    ? "UPDATE reviews SET status = ?, decided_at = ?, decided_by = ? WHERE id = ? AND status = 'pending'"
+    : "UPDATE reviews SET status = ?, decided_at = ?, decided_by = ? WHERE id = ?";
+
+  const result = await env.DB.prepare(query)
+    .bind(status, new Date().toISOString(), decidedBy || "", id)
+    .run();
+
+  return Boolean(result.meta?.changes);
+}
+

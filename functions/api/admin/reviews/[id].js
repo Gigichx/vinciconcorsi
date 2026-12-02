@@ -1,6 +1,6 @@
 import { fail, json, sameOrigin } from "../../../_lib/util.js";
 import { readSession } from "../../../_lib/session.js";
-import { isAdmin } from "../../../_lib/reviews.js";
+import { isAdmin, setReviewStatus } from "../../../_lib/reviews.js";
 
 export async function onRequestPatch({ request, env, params }) {
   if (!sameOrigin(request)) return fail(403, "origin", "Origine non ammessa.");
@@ -22,13 +22,14 @@ export async function onRequestPatch({ request, env, params }) {
     return fail(400, "status", "Stato non riconosciuto.");
   }
 
-  const result = await env.DB.prepare(
-    "UPDATE reviews SET status = ?, decided_at = ?, decided_by = ? WHERE id = ?",
-  )
-    .bind(status, new Date().toISOString(), session.email || "", params.id)
-    .run();
+  const changed = await setReviewStatus(
+    env,
+    params.id,
+    status,
+    session.email || "",
+  );
 
-  if (!result.meta?.changes) {
+  if (!changed) {
     return fail(404, "missing", "Recensione non trovata.");
   }
 
