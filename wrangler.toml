@@ -23,4 +23,3 @@ bucket_name = "vinciconcorsi-reviews"
 
 [vars]
 APP_ORIGIN = "https://vinciconcorsi.com"
-ADMIN_EMAILS = "vinciconcorsior@gmail.com"

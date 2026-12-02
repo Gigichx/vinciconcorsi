@@ -1,16 +1,16 @@
-const sessionUrl = "../api/auth/session";
-const loginUrl = "../api/auth/google/start";
-const logoutUrl = "../api/auth/logout";
+const sessionUrl = "../api/admin/session";
+const loginUrl = "../api/admin/login";
+const logoutUrl = "../api/admin/logout";
 const listUrl = (status) =>
   `../api/admin/reviews?status=${encodeURIComponent(status)}`;
 const reviewUrl = (id) => `../api/admin/reviews/${encodeURIComponent(id)}`;
 const photoUrl = (id) => `../api/photos/${encodeURIComponent(id)}`;
 
-const userLabel = document.querySelector("[data-admin-user]");
-const loginLink = document.querySelector("[data-admin-login]");
+const loginForm = document.querySelector("[data-admin-login-form]");
+const passwordField = document.querySelector("[data-admin-password]");
+const loginStatus = document.querySelector("[data-admin-login-status]");
 const logoutButton = document.querySelector("[data-admin-logout]");
 const gate = document.querySelector("[data-admin-gate]");
-const denied = document.querySelector("[data-admin-denied]");
 const app = document.querySelector("[data-admin-app]");
 const list = document.querySelector("[data-admin-list]");
 const status = document.querySelector("[data-admin-status]");
@@ -56,9 +56,7 @@ function card(review) {
 
   const meta = document.createElement("span");
   meta.className = "admin-card-meta";
-  meta.textContent = [review.percorso, formatDate(review.createdAt)]
-    .filter(Boolean)
-    .join(" · ");
+  meta.textContent = formatDate(review.createdAt);
 
   head.append(name, meta);
 
@@ -221,45 +219,51 @@ if (logoutButton) {
   });
 }
 
+if (loginForm) {
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (loginStatus) loginStatus.textContent = "Verifica…";
+    try {
+      const response = await fetch(loginUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ password: passwordField?.value || "" }),
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        if (loginStatus) {
+          loginStatus.textContent =
+            data.message || "Password errata. Riprova.";
+        }
+        return;
+      }
+      passwordField.value = "";
+      if (loginStatus) loginStatus.textContent = "";
+      await start();
+    } catch {
+      if (loginStatus) loginStatus.textContent = "Connessione assente. Riprova.";
+    }
+  });
+}
+
 async function start() {
-  let user = null;
+  let admin = false;
   try {
     const response = await fetch(sessionUrl, {
       headers: { accept: "application/json" },
     });
-    const data = response.ok ? await response.json() : { user: null };
-    user = data.user || null;
+    const data = response.ok ? await response.json() : { admin: false };
+    admin = data.admin === true;
   } catch {
-    user = null;
+    admin = false;
   }
 
-  if (!user) {
-    setHidden(gate, false);
-    setHidden(app, true);
-    setHidden(denied, true);
-    setHidden(logoutButton, true);
-    if (userLabel) userLabel.textContent = "Accesso richiesto.";
-    if (loginLink) {
-      loginLink.href = `${loginUrl}?next=${encodeURIComponent(window.location.pathname)}`;
-    }
-    return;
-  }
+  setHidden(gate, admin);
+  setHidden(app, !admin);
+  setHidden(logoutButton, !admin);
 
-  if (!user.isAdmin) {
-    setHidden(gate, true);
-    setHidden(app, true);
-    setHidden(denied, false);
-    setHidden(logoutButton, false);
-    if (userLabel) userLabel.textContent = `Accesso come ${user.name}.`;
-    return;
-  }
-
-  setHidden(gate, true);
-  setHidden(denied, true);
-  setHidden(app, false);
-  setHidden(logoutButton, false);
-  if (userLabel) userLabel.textContent = `Moderazione come ${user.name}.`;
-  load();
+  if (admin) load();
+  else passwordField?.focus();
 }
 
 start();

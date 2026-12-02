@@ -47,13 +47,54 @@ test("ogni pulsante WhatsApp ha un messaggio dedicato e un href coerente", () =>
   }
 });
 
-test("le pagine sono noindex, senza link vuoti e senza prezzi", () => {
-  for (const page of pages) {
+test("le pagine pubbliche sono indicizzabili, con canonical e senza prezzi", () => {
+  const publicPages = [
+    "index.html",
+    "carabinieri/index.html",
+    "polizia-di-stato/index.html",
+    "guardia-di-finanza/index.html",
+    "polizia-penitenziaria/index.html",
+  ];
+
+  for (const page of publicPages) {
     const html = readPage(page);
-    assert.match(html, /<meta name="robots" content="noindex, nofollow">/, page);
+    assert.match(html, /<meta name="robots" content="index, follow">/, page);
+    assert.match(html, /<link rel="canonical" href="https:\/\/vinciconcorsi\.com/, page);
+    assert.match(html, /<meta property="og:title"/, page);
+    assert.match(html, /application\/ld\+json/, page);
     assert.doesNotMatch(html, /href="#"/, `${page}: link vuoto`);
     assert.doesNotMatch(html, /__WA:/, `${page}: segnaposto non risolto`);
     assert.doesNotMatch(html, /€/, `${page}: prezzo pubblicato`);
+  }
+
+  const privacy = readPage("privacy/index.html");
+  assert.match(privacy, /<meta name="robots" content="noindex, follow">/);
+  assert.doesNotMatch(privacy, /Titolare del trattamento/);
+});
+
+test("il modulo delle recensioni non usa Google e accetta nome, cognome e foto", () => {
+  const html = readPage("index.html");
+  assert.match(html, /name="name"/);
+  assert.match(html, /name="surname"/);
+  assert.match(html, /name="rating"|data-review-rating/);
+  assert.match(html, /data-review-photos/);
+  assert.match(html, /data-reviews-prev/);
+  assert.doesNotMatch(html, /accounts\.google\.com|api\/auth\/google/);
+  assert.match(html, /footer-credit/);
+});
+
+test("robots.txt e sitemap.xml elencano le pagine giuste", () => {
+  const robots = readFileSync(new URL("../robots.txt", import.meta.url), "utf8");
+  const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  assert.match(robots, /Sitemap: https:\/\/vinciconcorsi\.com\/sitemap\.xml/);
+  for (const url of [
+    "https://vinciconcorsi.com/",
+    "https://vinciconcorsi.com/carabinieri/",
+    "https://vinciconcorsi.com/polizia-di-stato/",
+    "https://vinciconcorsi.com/guardia-di-finanza/",
+    "https://vinciconcorsi.com/polizia-penitenziaria/",
+  ]) {
+    assert.ok(sitemap.includes(url), `manca ${url}`);
   }
 });
 

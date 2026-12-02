@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#fffdf8">
     <title>Moderazione recensioni — Vinciconcorsi</title>
     <link rel="preload" href="../assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/CSS/style.css?v=20261201-2">
+    <link rel="stylesheet" href="../assets/CSS/style.css?v=20261202-1">
     <link rel="stylesheet" href="../assets/CSS/admin.css?v=20261128-1">
-    <script type="module" src="../assets/JS/admin.js?v=20261128-1"></script>
+    <script type="module" src="../assets/JS/admin.js?v=20261202-1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Salta al contenuto</a>
@@ -34,24 +34,25 @@
         <p class="kicker">Moderazione</p>
         <h1>Recensioni in attesa.</h1>
         <p class="admin-lede">
-          Le recensioni inviate con Google restano qui finché non vengono approvate.
+          Le recensioni inviate dal modulo restano qui finché non vengono approvate.
           Controlla testo e foto prima di pubblicarle: compaiono nella homepage dopo
           l'approvazione e restano modificabili.
         </p>
 
         <div class="admin-bar">
-          <p data-admin-user>Verifica dell'accesso…</p>
           <a class="btn btn-outline btn-sm" href="../">Torna al sito</a>
           <button class="btn btn-sm" type="button" data-admin-logout hidden>Esci</button>
         </div>
 
         <div data-admin-gate hidden>
-          <p class="admin-lede">Accedi con l'account Google indicato come amministratore.</p>
-          <a class="btn btn-google" data-admin-login href="../api/auth/google/start">Continua con Google</a>
-        </div>
-
-        <div data-admin-denied hidden>
-          <p class="admin-empty">Questo account non può moderare le recensioni.</p>
+          <p class="admin-lede">Inserisci la password di moderazione.</p>
+          <form class="admin-login" data-admin-login-form>
+            <label class="review-field" for="admin-password">Password
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" required data-admin-password>
+            </label>
+            <button class="btn btn-primary" type="submit">Entra</button>
+            <p class="admin-status" data-admin-login-status role="status"></p>
+          </form>
         </div>
 
         <div data-admin-app hidden>

@@ -1,23 +1,18 @@
 # Copia questo file in .dev.vars e inserisci i valori reali.
 # .dev.vars non va committato.
 
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
 # Stringa casuale lunga, almeno 32 caratteri. Genera con:
 #   openssl rand -hex 32
 SESSION_SECRET=
 
-# Origine locale usata per il redirect OAuth.
-APP_ORIGIN=http://localhost:8788
+# Password dell'area di moderazione (recensioni-admin). Scegline una lunga.
+ADMIN_PASSWORD=
 
-# Email Google autorizzate ad approvare le recensioni, separate da virgola.
-ADMIN_EMAILS=
+# Origine usata per i link nelle notifiche.
+APP_ORIGIN=http://localhost:8788
 
 # Approvazione da Telegram (facoltativa). Senza token e chat ID il bot resta
 # spento e le recensioni si approvano da recensioni-admin.
-# Token del bot creato con @BotFather.
 TELEGRAM_BOT_TOKEN=
-# Chat ID autorizzati, separati da virgola.
 TELEGRAM_CHAT_ID=
-# Stringa casuale (openssl rand -hex 32), la stessa passata a setWebhook.
 TELEGRAM_WEBHOOK_SECRET=

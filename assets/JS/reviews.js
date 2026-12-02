@@ -1,14 +1,11 @@
 /**
- * Recensioni: griglia di schede con voto medio, lettura integrale e invio
- * verificato con Google. Senza JavaScript restano le testimonianze già
- * nell'HTML; il modulo è un miglioramento progressivo.
+ * Recensioni: carosello orizzontale semplice, lettura integrale delle schede
+ * tagliate e modulo pubblico (nome, cognome, stelle, testo, foto).
+ * Senza JavaScript restano le testimonianze già nell'HTML.
  */
 
 const API = {
   reviews: "api/reviews",
-  session: "api/auth/session",
-  login: "api/auth/google/start",
-  logout: "api/auth/logout",
   photo: (id) => `api/photos/${encodeURIComponent(id)}`,
 };
 
@@ -36,10 +33,6 @@ function formatDate(value) {
   }).format(date);
 }
 
-function formatRating(value) {
-  return String(value).replace(".", ",");
-}
-
 function fillStars(container, value) {
   const rounded = Math.round(value);
   container.replaceChildren();
@@ -56,7 +49,7 @@ function ratedStars(value) {
   row.className = "review-stars";
   fillStars(row, value);
   row.setAttribute("role", "img");
-  row.setAttribute("aria-label", `${formatRating(value)} stelle su 5`);
+  row.setAttribute("aria-label", `${value} stelle su 5`);
   return row;
 }
 
@@ -65,11 +58,8 @@ export async function setupReviews() {
   if (!section) return;
 
   const grid = section.querySelector("[data-reviews-grid]");
-  const summary = section.querySelector("[data-reviews-summary]");
-  const score = section.querySelector("[data-reviews-score]");
-  const average = section.querySelector("[data-reviews-average]");
-  const summaryStars = section.querySelector("[data-reviews-stars]");
-  const summaryCount = section.querySelector("[data-reviews-count]");
+  const prev = section.querySelector("[data-reviews-prev]");
+  const next = section.querySelector("[data-reviews-next]");
 
   /* ---------- Lettura completa ---------- */
 
@@ -190,13 +180,40 @@ export async function setupReviews() {
     for (const card of section.querySelectorAll(".review-card")) syncCard(card);
   }
 
-  /* ---------- Recensioni pubbliche ---------- */
+  /* ---------- Carosello ---------- */
+
+  function step(direction) {
+    if (!grid) return;
+    const card = grid.querySelector(".review-card");
+    const gap = parseFloat(getComputedStyle(grid).columnGap || "0") || 0;
+    const width = (card?.getBoundingClientRect().width || grid.clientWidth) + gap;
+    grid.scrollBy({
+      left: direction * width,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+
+  function syncArrows() {
+    if (!grid || !prev || !next) return;
+    const max = grid.scrollWidth - grid.clientWidth - 2;
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft >= max;
+  }
+
+  prev?.addEventListener("click", () => step(-1));
+  next?.addEventListener("click", () => step(1));
+  grid?.addEventListener("scroll", syncArrows, { passive: true });
+  window.addEventListener("resize", syncArrows);
+  syncArrows();
+
+  /* ---------- Schede pubbliche ---------- */
 
   function cardFor(review) {
     const item = document.createElement("li");
     const card = document.createElement("article");
     card.className = "review-card";
-    card.dataset.reviewId = review.id;
 
     const head = document.createElement("div");
     head.className = "review-card-head";
@@ -213,11 +230,7 @@ export async function setupReviews() {
     name.className = "review-name";
     name.textContent = review.name;
 
-    const badge = document.createElement("span");
-    badge.className = "review-badge";
-    badge.textContent = "Verificata con Google";
-
-    identity.append(name, badge);
+    identity.append(name);
     head.append(avatar, identity);
     card.append(head);
 
@@ -262,49 +275,16 @@ export async function setupReviews() {
     const meta = document.createElement("div");
     meta.className = "review-meta";
 
-    const role = document.createElement("span");
-    role.className = "review-role";
-    role.textContent = review.percorso
-      ? `${review.percorso} · Recensione Google`
-      : "Recensione Google";
-
     const date = document.createElement("time");
     date.className = "review-date";
     date.dateTime = review.createdAt || "";
     date.textContent = formatDate(review.createdAt);
 
-    meta.append(role, date);
+    meta.append(date);
     card.append(meta);
 
     item.append(card);
     return item;
-  }
-
-  function renderSummary(reviews) {
-    const rated = reviews.filter(
-      (review) =>
-        Number.isInteger(review.rating) &&
-        review.rating >= 1 &&
-        review.rating <= MAX_RATING,
-    );
-
-    if (!rated.length) {
-      if (score) score.hidden = true;
-      return;
-    }
-
-    const media =
-      rated.reduce((total, review) => total + review.rating, 0) / rated.length;
-    if (score) score.hidden = false;
-    if (summary) summary.classList.add("has-score");
-    if (average) average.textContent = media.toFixed(1).replace(".", ",");
-    if (summaryStars) fillStars(summaryStars, media);
-    if (summaryCount) {
-      const totale = reviews.length;
-      summaryCount.textContent = `${totale} ${
-        totale === 1 ? "recensione verificata" : "recensioni verificate"
-      } con Google`;
-    }
   }
 
   async function loadFeed() {
@@ -325,33 +305,26 @@ export async function setupReviews() {
     }
   }
 
-  /* ---------- Modulo in linea ---------- */
+  /* ---------- Modulo pubblico ---------- */
 
   const panel = section.querySelector("[data-review-form-panel]");
-  const gate = panel?.querySelector("[data-review-gate]");
   const form = panel?.querySelector("[data-review-form-el]");
   const success = panel?.querySelector("[data-review-success]");
-  const successNote = panel?.querySelector("[data-review-success-note]");
-  const loginLink = panel?.querySelector("[data-review-login]");
-  const logoutButton = panel?.querySelector("[data-review-logout]");
   const status = panel?.querySelector("[data-review-status]");
-  const userLabel = panel?.querySelector("[data-review-user]");
   const photoInput = panel?.querySelector("[data-review-photos]");
   const photoList = panel?.querySelector("[data-review-photo-list]");
   const bodyField = panel?.querySelector("[name=body]");
   const submit = form?.querySelector("[type=submit]");
-  const pathField = form?.querySelector("[name=percorso]");
   const counter = panel?.querySelector("[data-review-counter]");
-  const previewQuote = panel?.querySelector("[data-preview-quote]");
-  const previewName = panel?.querySelector("[data-preview-name]");
-  const previewRole = panel?.querySelector("[data-preview-role]");
-  const previewAvatar = panel?.querySelector("[data-preview-avatar]");
-  const previewStars = panel?.querySelector("[data-preview-stars]");
   const picker = panel?.querySelector("[data-review-rating]");
   const ratingButtons = picker ? [...picker.querySelectorAll("[data-rating]")] : [];
+  const previewQuote = panel?.querySelector("[data-preview-quote]");
+  const previewName = panel?.querySelector("[data-preview-name]");
+  const previewAvatar = panel?.querySelector("[data-preview-avatar]");
+  const previewStars = panel?.querySelector("[data-preview-stars]");
+  const nameField = panel?.querySelector("[name=name]");
+  const surnameField = panel?.querySelector("[name=surname]");
 
-  let session = null;
-  let sessionLoaded = false;
   let photos = [];
   let sending = false;
   let rating = 0;
@@ -382,18 +355,25 @@ export async function setupReviews() {
     }
     picker.addEventListener("mouseleave", () => paintRating());
     picker.addEventListener("keydown", (event) => {
-      const step =
+      const delta =
         event.key === "ArrowRight" || event.key === "ArrowUp"
           ? 1
           : event.key === "ArrowLeft" || event.key === "ArrowDown"
             ? -1
             : 0;
-      if (!step) return;
+      if (!delta) return;
       event.preventDefault();
-      const next = Math.min(MAX_RATING, Math.max(1, (rating || 1) + step));
+      const next = Math.min(MAX_RATING, Math.max(1, (rating || 1) + delta));
       setRating(next);
       ratingButtons[next - 1]?.focus();
     });
+  }
+
+  function fullName() {
+    return [nameField?.value, surnameField?.value]
+      .map((part) => String(part || "").trim())
+      .filter(Boolean)
+      .join(" ");
   }
 
   function updatePreview() {
@@ -403,116 +383,43 @@ export async function setupReviews() {
         text || "Il testo della recensione comparirà qui mentre scrivi.";
       previewQuote.classList.toggle("is-empty", !text);
     }
-    if (previewName) previewName.textContent = session?.name || "Il tuo nome";
-    if (previewAvatar) {
-      previewAvatar.textContent = session ? initials(session.name) : "·";
-    }
-    if (previewRole) {
-      const percorso = pathField?.value || "";
-      previewRole.textContent = percorso
-        ? `${percorso} · Recensione Google`
-        : "Recensione Google";
-    }
+    if (previewName) previewName.textContent = fullName() || "Nome e cognome";
+    if (previewAvatar) previewAvatar.textContent = initials(fullName());
     if (previewStars) fillStars(previewStars, rating);
   }
 
-  function showGate(message) {
-    if (gate) gate.hidden = false;
-    if (form) form.hidden = true;
-    if (success) success.hidden = true;
-    if (successNote) {
-      successNote.textContent = "";
-      successNote.hidden = true;
-    }
-    if (status) status.textContent = message || "";
-  }
-
-  function showForm(user) {
-    session = user;
-    if (gate) gate.hidden = true;
-    if (form) form.hidden = false;
-    if (success) success.hidden = true;
-    if (userLabel) userLabel.textContent = user.name || "il tuo account Google";
-    updatePreview();
-  }
-
-  async function syncSession(force = false) {
-    if (sessionLoaded && !force) {
-      if (session) showForm(session);
-      else showGate("");
-      return;
-    }
-    sessionLoaded = true;
-    try {
-      const response = await fetch(API.session, {
-        headers: { accept: "application/json" },
-      });
-      const data = response.ok ? await response.json() : { user: null };
-      session = data.user || null;
-    } catch {
-      session = null;
-    }
-    if (session) showForm(session);
-    else showGate("");
-  }
-
-  function openPanel(message = "") {
+  function openPanel() {
     if (!panel) return;
     panel.hidden = false;
-    section.classList.add("is-writing");
+    success ? (success.hidden = true) : null;
+    form ? (form.hidden = false) : null;
+    if (status) status.textContent = "";
     panel.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "auto"
         : "smooth",
       block: "start",
     });
-    syncSession(true).then(() => {
-      if (message && status) status.textContent = message;
-      if (session && bodyField) bodyField.focus({ preventScroll: true });
-    });
+    nameField?.focus({ preventScroll: true });
   }
 
   function closePanel() {
     if (!panel) return;
     panel.hidden = true;
-    section.classList.remove("is-writing");
+    for (const button of section.querySelectorAll("[data-review-write]")) {
+      button.setAttribute("aria-expanded", "false");
+    }
   }
 
   for (const button of section.querySelectorAll("[data-review-write]")) {
-    button.addEventListener("click", () => openPanel(""));
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => {
+      button.setAttribute("aria-expanded", "true");
+      openPanel();
+    });
   }
   for (const button of section.querySelectorAll("[data-review-form-close]")) {
     button.addEventListener("click", closePanel);
-  }
-
-  const loginNext = `${window.location.pathname}?recensione=login#recensioni`;
-  if (loginLink) {
-    loginLink.href = `${API.login}?next=${encodeURIComponent(loginNext)}`;
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const outcome = params.get("recensione");
-  if (outcome) {
-    const messages = {
-      annullato: "Accesso annullato: puoi riprovare quando vuoi.",
-      errore: "Accesso non riuscito. Riprova tra poco.",
-    };
-    window.history.replaceState(
-      {},
-      "",
-      window.location.pathname + window.location.hash,
-    );
-    window.setTimeout(() => openPanel(messages[outcome] || ""), 400);
-  }
-
-  if (logoutButton) {
-    logoutButton.addEventListener("click", async () => {
-      await fetch(API.logout, { method: "POST" }).catch(() => {});
-      session = null;
-      sessionLoaded = false;
-      showGate("");
-      syncSession();
-    });
   }
 
   function preparePhoto(file) {
@@ -598,7 +505,8 @@ export async function setupReviews() {
     });
   }
 
-  if (pathField) pathField.addEventListener("change", updatePreview);
+  nameField?.addEventListener("input", updatePreview);
+  surnameField?.addEventListener("input", updatePreview);
 
   if (form) {
     form.addEventListener("submit", async (event) => {
@@ -606,6 +514,13 @@ export async function setupReviews() {
       if (sending) return;
 
       const body = bodyField ? bodyField.value.trim() : "";
+      const name = String(nameField?.value || "").trim();
+      const surname = String(surnameField?.value || "").trim();
+
+      if (name.length < 2 || surname.length < 2) {
+        if (status) status.textContent = "Inserisci nome e cognome.";
+        return;
+      }
       if (!rating) {
         if (status) status.textContent = "Scegli quante stelle dare al percorso.";
         return;
@@ -622,9 +537,11 @@ export async function setupReviews() {
       if (status) status.textContent = "Invio in corso…";
 
       const data = new FormData();
+      data.set("name", name);
+      data.set("surname", surname);
       data.set("body", body);
-      data.set("percorso", pathField?.value || "");
       data.set("rating", String(rating));
+      data.set("website", String(form.elements.website?.value || ""));
       data.set("consent", form.elements.consent?.checked ? "true" : "false");
       photos.forEach((photo) => data.append("photos", photo, "foto.jpg"));
 
@@ -635,10 +552,6 @@ export async function setupReviews() {
         if (response.status === 201) {
           form.hidden = true;
           if (success) success.hidden = false;
-          if (successNote) {
-            successNote.textContent = payload.warning || "";
-            successNote.hidden = !payload.warning;
-          }
           if (status) status.textContent = "";
           form.reset();
           photos = [];
@@ -647,10 +560,6 @@ export async function setupReviews() {
           if (counter) counter.textContent = `0 / ${MAX_BODY}`;
           paintRating();
           updatePreview();
-        } else if (response.status === 401) {
-          session = null;
-          sessionLoaded = false;
-          showGate("La sessione è scaduta: accedi di nuovo con Google.");
         } else if (status) {
           status.textContent =
             payload.message || "Invio non riuscito. Riprova tra poco.";
@@ -671,8 +580,6 @@ export async function setupReviews() {
   /* ---------- Avvio ---------- */
 
   const approved = await loadFeed();
-  renderSummary(approved);
-
   if (approved.length && grid) {
     const fragment = document.createDocumentFragment();
     for (const review of approved) fragment.append(cardFor(review));
@@ -680,11 +587,16 @@ export async function setupReviews() {
   }
 
   window.requestAnimationFrame(syncCards);
+  window.requestAnimationFrame(syncArrows);
   document.fonts?.ready.then(syncCards).catch(() => {});
+  document.fonts?.ready.then(syncArrows).catch(() => {});
 
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(syncCards, 150);
+    resizeTimer = window.setTimeout(() => {
+      syncCards();
+      syncArrows();
+    }, 150);
   });
 }

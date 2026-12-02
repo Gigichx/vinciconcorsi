@@ -1,6 +1,6 @@
 # Vinciconcorsi
 
-Anteprima in italiano con homepage e quattro percorsi dedicati a Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria. Il sito resta statico — HTML, CSS e JavaScript, nessun framework e nessuna build — con un'eccezione: le recensioni verificate con Google usano Cloudflare Pages Functions, un database D1 e un bucket R2.
+Anteprima in italiano con homepage e quattro percorsi dedicati a Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria. Il sito resta statico — HTML, CSS e JavaScript, nessun framework e nessuna build — con un'eccezione: le recensioni con moderazione usano Cloudflare Pages Functions, un database D1 e un bucket R2.
 
 ## Avvio
 
@@ -24,7 +24,7 @@ Così il form delle recensioni resta chiuso: le API non esistono e la pagina fun
 Serve Node e una volta sola `npm install`; poi:
 
 ```sh
-cp .dev.vars.example .dev.vars   # inserisci le credenziali Google
+cp .dev.vars.example .dev.vars   # inserisci SESSION_SECRET e ADMIN_PASSWORD
 npm run db:local                 # crea le tabelle D1 locali
 npm run dev                      # http://localhost:8788
 ```
@@ -41,21 +41,21 @@ node --input-type=module --check < assets/JS/site.js
 node --test tests/*.test.mjs
 ```
 
-I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsante WhatsApp (`data-wa`) e il relativo `href` statico, il `noindex` e l'assenza di prezzi o link vuoti, oltre ai percorsi di ritorno del login (`safeNext`) e all'avvio OAuth senza Client Secret. Controllano anche che ogni pagina abbia un solo `h1`, un `main`, lo skip link e nessun `id` duplicato. Se cambi i messaggi in `assets/JS/content.js`, gli href nelle pagine vanno rigenerati: il test segnala il disallineamento.
+I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsante WhatsApp (`data-wa`) e il relativo `href` statico, l'indicizzazione delle pagine pubbliche (canonical, dati strutturati, `robots.txt` e `sitemap.xml`), il modulo delle recensioni senza Google e l'assenza di prezzi o link vuoti. Controllano anche che ogni pagina abbia un solo `h1`, un `main`, lo skip link e nessun `id` duplicato. Se cambi i messaggi in `assets/JS/content.js`, gli href nelle pagine vanno rigenerati: il test segnala il disallineamento.
 
 ## Struttura
 
-- `index.html` e le quattro cartelle dei percorsi: contenuto completo già in HTML, con metadati `noindex`. Le pagine funzionano anche senza JavaScript e usano percorsi relativi, così il sito si apre anche dalla sottocartella GitHub Pages (`/vinciconcorsi/`).
+- `index.html` e le quattro cartelle dei percorsi: contenuto completo già in HTML, indicizzabile e con canonical. Le pagine funzionano anche senza JavaScript e usano percorsi relativi, così il sito si apre anche dalla sottocartella GitHub Pages (`/vinciconcorsi/`).
 - `assets/CSS/style.css`: direzione grafica, componenti, responsive, movimento.
 - `assets/JS/content.js`: numero WhatsApp, messaggi delle azioni e mappa del selettore (`routerKey`). Il testo pubblicato vive nelle pagine HTML.
 - `assets/JS/site.js`: miglioramento progressivo — menu mobile accessibile, scorrimento fluido (Lenis), ingresso delle sezioni (GSAP, con fallback CSS), rigenerazione dei link WhatsApp dai contenuti.
-- `assets/JS/reviews.js`: griglia delle recensioni pubbliche con voto medio e schede di altezza uniforme, lettura completa in una finestra per i testi tagliati, accesso con Google, invio con valutazione e foto, anteprima della scheda.
+- `assets/JS/reviews.js`: carosello orizzontale delle recensioni, lettura completa in una finestra per i testi tagliati e modulo pubblico senza account (nome, cognome, stelle, testo e fino a tre foto).
 - Pagine dei corpi: hero, materiali, gruppo, video/social e contatto finale. Il blocco canali riusa il componente della homepage; i contenuti specifici del corpo sono gli unici a variare.
-- `functions/`: Cloudflare Pages Functions. Google OAuth (`/api/auth/*`), recensioni pubbliche e invio (`/api/reviews`), foto (`/api/photos/:id`), moderazione (`/api/admin/reviews`), notifica e approvazione da Telegram (`/api/telegram/webhook`).
+- `functions/`: Cloudflare Pages Functions. Invio e lettura delle recensioni (`/api/reviews`), foto (`/api/photos/:id`), moderazione con password (`/api/admin/*`), notifica e approvazione da Telegram (`/api/telegram/webhook`).
 - `schema.sql`: tabelle D1 delle recensioni (testo, valutazione da 1 a 5, stato) e delle foto.
 - `wrangler.toml`: binding D1 e R2 per lo sviluppo e il deploy.
-- `recensioni-admin/index.html` + `assets/JS/admin.js`: pagina `noindex` per approvare, rifiutare o eliminare le recensioni.
-- `privacy/index.html`: informativa sulle recensioni, collegata dal footer e dal form. Spiega che cosa viene pubblicato, dove restano i dati, come chiedere la rimozione e chi è il titolare; i dati legali sono segnaposto da completare prima del lancio.
+- `recensioni-admin/index.html` + `assets/JS/admin.js`: pagina `noindex` protetta da password per approvare, rifiutare o eliminare le recensioni.
+- `privacy/index.html`: informativa sulle recensioni, collegata dal footer e dal form. Spiega che cosa viene pubblicato con l'invio anonimo, dove restano i dati e come chiedere la rimozione.
 - `assets/JS/whatsapp.mjs`: validazione del numero e codifica sicura del messaggio.
 - `assets/img/logo.svg`: segnaposto del logo usato in header e footer; va sostituito con il file definitivo (quadrato, sfondo trasparente).
 - `assets/fonts/`: Bricolage Grotesque, Instrument Sans e Instrument Serif (sole varianti latine, licenza SIL Open Font License), serviti localmente.
@@ -79,7 +79,7 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 
 ## Regole editoriali
 
-- Tutte le pagine sono `noindex`; nessun analytics, pixel, checkout o misurazione.
+- Le pagine pubbliche sono indicizzabili (`index, follow`) con canonical, dati strutturati, `robots.txt` e `sitemap.xml`; resta `noindex` la sola moderazione. Nessun analytics, pixel, checkout o misurazione.
 - Nessun prezzo è pubblicato: prezzi e disponibilità si concordano su WhatsApp.
 - Le recensioni riportano citazioni reali, con nome ed esito quando il candidato sceglie di renderli pubblici (per esempio «Mariateresa Rocchetto, idonea alla commissione»). Data di nascita e indirizzo PEC restano fuori dal sito. Ogni esito è accompagnato dalla nota che nessun risultato è garantito: niente percentuali, promesse o verdetti esibiti come garanzia.
 - Le recensioni inviate dal pubblico richiedono l'accesso con Google e restano in attesa finché non vengono approvate. Google verifica l'identità dell'account, non che la persona abbia seguito il percorso: la dicitura «Verificata con Google» non va letta come «cliente verificato». L'email non viene pubblicata né salvata nella banca dati; del profilo restano nome, identificativo Google e foto se allegata. Le foto sono ridimensionate nel browser e i dati EXIF non vengono inviati. L'invito a scrivere sta nel riepilogo della sezione; il form in linea mostra la valutazione scelta e un'anteprima della scheda (testo, nome e percorso) prima dell'invio, ed è più compatto sul telefono.
@@ -89,104 +89,41 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 - I gruppi sono quattro, uno per corpo; restano community di Vinciconcorsi, non canali ufficiali dei Corpi. L'ingresso è su richiesta e approvato dal preparatore.
 - Le copertine dei manuali sono quelle fornite dal cliente per l'edizione novembre 2026, non proposte grafiche.
 
-## Recensioni con Google: pubblicazione su GitHub e Cloudflare
+## Recensioni e moderazione
 
-Il sito va su Cloudflare Pages collegato al repository GitHub: i file statici restano quelli di oggi, mentre la cartella `functions/` diventa il backend delle recensioni. Non serve una build.
+Il modulo delle recensioni non richiede account: chi scrive inserisce nome, cognome, valutazione, testo e fino a tre foto. L'invio resta in attesa e nessuno lo vede finché non viene approvato.
 
-### 1. Google Cloud
-
-1. Crea un progetto su <https://console.cloud.google.com/> e configura la schermata di consenso OAuth (tipo External; in prova aggiungi il tuo indirizzo tra gli utenti di test).
-2. In **Credenziali → Crea credenziali → ID client OAuth**, scegli **Applicazione web**.
-3. Aggiungi come URI di reindirizzamento autorizzati:
-   - `https://<progetto>.pages.dev/api/auth/google/callback`
-   - `http://localhost:8788/api/auth/google/callback` (per lo sviluppo)
-4. Conserva Client ID e Client Secret: il secret va solo nelle variabili di Cloudflare, mai nel repository.
-
-### 2. Cloudflare
-
-1. Crea il database e il bucket (una volta):
-
-   ```sh
-   npx wrangler login
-   npx wrangler d1 create vinciconcorsi-reviews
-   npx wrangler r2 bucket create vinciconcorsi-reviews
-   ```
-
-2. Copia il `database_id` restituito in `wrangler.toml` al posto degli zeri.
-3. Applica lo schema al database remoto: `npm run db:remote`.
-4. In **Workers & Pages → Create → Pages → Connect to Git**, scegli il repository e il branch da pubblicare. Come build command lascia vuoto e come output directory indica `/`.
-5. Nelle impostazioni del progetto Pages, in **Functions → Bindings**, collega il database D1 come `DB` e il bucket R2 come `FILES` (se non arrivano già da `wrangler.toml`).
-6. In **Settings → Variables and Secrets** aggiungi:
-   - `GOOGLE_CLIENT_ID` (variabile)
-   - `GOOGLE_CLIENT_SECRET` (segreto)
-   - `SESSION_SECRET` (segreto; genera con `openssl rand -hex 32`)
-   - `APP_ORIGIN` (l'origine esatta del sito, per esempio `https://vinciconcorsi.pages.dev`, senza barra finale)
-   - `ADMIN_EMAILS` (le email Google che possono approvare, separate da virgola)
-   - `TELEGRAM_BOT_TOKEN` (segreto, facoltativo)
-   - `TELEGRAM_CHAT_ID` (chat ID autorizzati, separati da virgola)
-   - `TELEGRAM_WEBHOOK_SECRET` (segreto, facoltativo)
-7. Fai un nuovo deploy. Il branch di produzione e i branch di anteprima hanno URL diversi: aggiungi entrambi gli URL tra i redirect Google e imposta `APP_ORIGIN` sull'origine che stai usando.
-
-Il form e la pagina di moderazione funzionano solo sull'hosting Cloudflare: su GitHub Pages restano le recensioni già nell'HTML e il pulsante di invio non trova le API.
-
-### Moderazione
-
-Apri `https://<progetto>.pages.dev/recensioni-admin/`, accedi con un'email presente in `ADMIN_EMAILS` e approva o rifiuta. Una recensione approvata compare nella homepage al caricamento successivo; una rifiutata o eliminata non è più visibile. La pagina è `noindex` ma raggiungibile da chi conosce l'indirizzo: i dati restano protetti dall'API, che risponde solo agli amministratori autenticati.
+1. Applica lo schema al database remoto, la prima volta: `npm run db:remote`.
+2. Nel progetto Pages, in **Settings → Variables and Secrets**, imposta:
+   - `SESSION_SECRET` (segreto, genera con `openssl rand -hex 32`)
+   - `ADMIN_PASSWORD` (segreto: la password dell'area di moderazione)
+   - `APP_ORIGIN` (`https://vinciconcorsi.com`)
+   - facoltativi: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET`
+3. Apri `https://vinciconcorsi.com/recensioni-admin/`, inserisci la password e approva o rifiuta.
+4. Una recensione approvata compare nel carosello della homepage al caricamento successivo; le foto diventano pubbliche solo dopo l'approvazione. Una rifiutata o eliminata non è più visibile.
 
 ### Approvazione da Telegram (facoltativa)
 
-Le nuove recensioni possono arrivare su un bot Telegram privato con i pulsanti **Approva** e **Rifiuta**. Senza le tre variabili qui sotto il bot resta spento e non cambia nulla: la moderazione resta in `recensioni-admin/`.
+Le nuove recensioni possono arrivare su un bot Telegram privato con i pulsanti **Approva** e **Rifiuta**. Senza le tre variabili il bot resta spento: la moderazione resta in `recensioni-admin/`.
 
-1. Su Telegram apri **@BotFather**, invia `/newbot`, scegli un nome e uno username che finisca con `bot`; conserva il token.
+1. Su Telegram apri **@BotFather**, invia `/newbot`, scegli nome e username (deve finire con `bot`) e conserva il token.
 2. Apri il bot e premi **Start**, poi leggi il chat ID da `https://api.telegram.org/bot<token>/getUpdates` (campo `message.chat.id`).
-3. Nel progetto Pages aggiungi `TELEGRAM_BOT_TOKEN` (segreto), `TELEGRAM_CHAT_ID` (uno o più ID separati da virgola) e `TELEGRAM_WEBHOOK_SECRET` (segreto, `openssl rand -hex 32`). Fai un deploy.
-4. Registra il webhook dal terminale:
+3. Aggiungi al progetto Pages `TELEGRAM_BOT_TOKEN` (segreto), `TELEGRAM_CHAT_ID` (uno o più ID separati da virgola) e `TELEGRAM_WEBHOOK_SECRET` (segreto), poi fai un deploy.
+4. Registra il webhook:
 
    ```sh
    TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=... \
    APP_ORIGIN=https://vinciconcorsi.com npm run telegram:webhook
    ```
 
-5. Invia una recensione di prova: al bot arrivano nome, percorso, voto, un estratto e il link all'area riservata, con i due pulsanti. Il tocco aggiorna la recensione; se Telegram non risponde, resta in attesa e si approva da `recensioni-admin/`. Le foto non passano da Telegram.
+5. Invia una recensione di prova: al bot arrivano nome, voto, estratto e link all'area riservata, con i due pulsanti. Le foto non passano da Telegram.
 
-### Checklist operativa (da fare)
+## Indicizzazione
 
-1. **Google Cloud** — crea un ID client OAuth di tipo «Applicazione web» e aggiungi i redirect autorizzati:
-   - `https://<progetto>.pages.dev/api/auth/google/callback`
-   - `http://localhost:8788/api/auth/google/callback`
-
-   Conserva Client ID e Client Secret: il secret va solo nelle variabili di Cloudflare.
-
-2. **Cloudflare** — da terminale, nella cartella del progetto:
-
-   ```sh
-   npx wrangler login
-   npx wrangler d1 create vinciconcorsi-reviews
-   npx wrangler r2 bucket create vinciconcorsi-reviews
-   ```
-
-   Copia il `database_id` restituito in `wrangler.toml` al posto degli zeri, poi applica lo schema al database remoto:
-
-   ```sh
-   npm run db:remote
-   ```
-
-3. **Workers & Pages → Create → Pages → Connect to Git** — repository `Gigichx/vinciconcorsi`, build command vuoto, output directory `/`. Collega i binding `DB` (D1) e `FILES` (R2).
-
-4. **Variabili del progetto Pages**:
-   - `GOOGLE_CLIENT_ID`
-   - `GOOGLE_CLIENT_SECRET` (segreto)
-   - `SESSION_SECRET` (segreto, genera con `openssl rand -hex 32`)
-   - `APP_ORIGIN` (l'origine esatta del sito, per esempio `https://vinciconcorsi.pages.dev`, senza barra finale)
-   - `ADMIN_EMAILS` (le email Google che moderano, separate da virgola)
-   - `TELEGRAM_BOT_TOKEN` (segreto, facoltativo)
-   - `TELEGRAM_CHAT_ID` (chat ID autorizzati, separati da virgola)
-   - `TELEGRAM_WEBHOOK_SECRET` (segreto, facoltativo)
-
-5. **Redeploy**, poi apri `/recensioni-admin/` con l'account in `ADMIN_EMAILS` e prova invio con Google, moderazione e rimozione. Completa i dati legali del titolare in `privacy/`.
+Le pagine pubbliche sono `index, follow`, con canonical, dati strutturati, `robots.txt` e `sitemap.xml`. La pagina di moderazione resta `noindex`. Dopo il deploy, invia la sitemap in Google Search Console e verifica il dominio.
 
 ## Prima della pubblicazione
 
-Confermare i link ai video, i tempi di consegna e aggiornamento, i dati dell'attività e le informative, il dominio e l'hosting. Verificare con un messaggio di prova il numero WhatsApp e i profili social. Solo dopo queste verifiche si può togliere `noindex` e disattivare la modalità anteprima.
+Confermare i link ai video, i tempi di consegna e aggiornamento, i dati dell'attività e le informative, il dominio e l'hosting. Verificare con un messaggio di prova il numero WhatsApp e i profili social. Le pagine pubbliche sono già indicizzabili dal 2 dicembre 2026; restano da confermare i contenuti elencati qui sopra.
 
 La pagina `privacy/` descrive dati pubblicati, conservazione e rimozione, ma i dati legali del titolare (denominazione, sede, partita IVA o codice fiscale, email o PEC) sono ancora segnaposto: vanno inseriti prima di raccogliere recensioni reali. Il consenso è già raccolto nel form, ma non sostituisce l'informativa completa.

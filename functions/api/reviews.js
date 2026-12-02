@@ -1,12 +1,11 @@
 import { fail, json, sameOrigin } from "../_lib/util.js";
-import { readSession } from "../_lib/session.js";
+import { notifyNewReview } from "../_lib/telegram.js";
 import {
   MAX_BODY,
   MAX_PHOTOS,
   listReviews,
   readUploads,
 } from "../_lib/reviews.js";
-import { notifyNewReview } from "../_lib/telegram.js";
 
 const MESSAGES = {
   too_short: "Il testo è troppo breve: racconta l'esperienza in almeno 40 caratteri.",
@@ -17,6 +16,7 @@ const MESSAGES = {
   photo_too_large: "Ogni foto deve pesare al massimo 5 MB.",
   photo_type: "Le foto devono essere JPEG, PNG o WebP.",
   consent: "Serve il consenso alla pubblicazione.",
+  name: "Inserisci nome e cognome.",
   form: "Invio non valido. Riprova.",
 };
 
@@ -28,6 +28,12 @@ export async function onRequestGet({ env }) {
   );
 }
 
+async function digest(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
@@ -35,35 +41,26 @@ export async function onRequestPost(context) {
     return fail(403, "origin", "Origine non ammessa.");
   }
 
-  const session = await readSession(request, env);
-  if (!session) {
-    return fail(401, "auth", "Accedi con Google per pubblicare la recensione.");
-  }
-
   const upload = await readUploads(request);
+  if (upload.spam) {
+    /* Al bot rispondiamo come se fosse andata: nessun dato salvato. */
+    return json({ review: { status: "pending" } }, { status: 201 });
+  }
   if (upload.error) {
     return fail(400, upload.error, MESSAGES[upload.error] || MESSAGES.form);
   }
 
-  const pending = await env.DB.prepare(
-    "SELECT id FROM reviews WHERE google_sub = ? AND status = 'pending' LIMIT 1",
-  )
-    .bind(session.sub)
-    .first();
-
-  if (pending) {
-    return fail(
-      409,
-      "pending",
-      "Hai già una recensione in attesa di approvazione.",
-    );
-  }
+  /* Impronta tecnica al posto dell'indirizzo IP: serve solo a limitare
+     gli invii ripetuti e non permette di risalire alla persona. */
+  const ip = request.headers.get("cf-connecting-ip") || "locale";
+  const day = new Date().toISOString().slice(0, 10);
+  const source = `anon:${await digest(`${env.SESSION_SECRET || "vc"}:${day}:${ip}`)}`;
 
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const recent = await env.DB.prepare(
     "SELECT COUNT(*) AS total FROM reviews WHERE google_sub = ? AND created_at > ?",
   )
-    .bind(session.sub, since)
+    .bind(source, since)
     .first();
 
   if ((recent?.total || 0) >= 3) {
@@ -76,37 +73,28 @@ export async function onRequestPost(context) {
 
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
+  const author = `${upload.value.name} ${upload.value.surname}`;
 
   await env.DB.prepare(
     `INSERT INTO reviews
       (id, google_sub, author_name, body, percorso, rating, status, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)`,
+     VALUES (?, ?, ?, ?, NULL, ?, 'pending', ?)`,
   )
-    .bind(
-      id,
-      session.sub,
-      session.name || "Utente Google",
-      upload.value.body,
-      upload.value.percorso,
-      upload.value.rating,
-      now,
-    )
+    .bind(id, source, author, upload.value.body, upload.value.rating, now)
     .run();
 
-  /* R2 può non essere attivo sull'account: la recensione si salva lo stesso,
-     le foto vengono saltate e il client lo dice a chi ha scritto. */
   const canStorePhotos = Boolean(env.FILES);
   const stored = [];
 
   if (canStorePhotos) {
     try {
       for (const [position, photo] of upload.value.photos.entries()) {
-      const photoId = crypto.randomUUID();
-      const key = `reviews/${id}/${photoId}.${photo.ext}`;
-      await env.FILES.put(key, await photo.file.arrayBuffer(), {
-        httpMetadata: { contentType: photo.type },
-      });
-      stored.push({ key, photoId });
+        const photoId = crypto.randomUUID();
+        const key = `reviews/${id}/${photoId}.${photo.ext}`;
+        await env.FILES.put(key, await photo.file.arrayBuffer(), {
+          httpMetadata: { contentType: photo.type },
+        });
+        stored.push({ key, photoId });
 
         await env.DB.prepare(
           `INSERT INTO review_photos
@@ -134,12 +122,10 @@ export async function onRequestPost(context) {
     }
   }
 
-  /* La notifica Telegram non blocca mai l'invio: senza token non parte,
-     con Telegram irraggiungibile la recensione resta comunque in attesa. */
   const notification = notifyNewReview(env, {
     id,
-    name: session.name || "Utente Google",
-    percorso: upload.value.percorso,
+    name: author,
+    percorso: "",
     rating: upload.value.rating,
     body: upload.value.body,
     photos: stored.length,
@@ -148,7 +134,7 @@ export async function onRequestPost(context) {
   if (typeof context.waitUntil === "function") context.waitUntil(notification);
   else await notification;
 
-  const payload = { review: { id, status: "pending" } };
+  const payload = { review: { status: "pending" } };
   if (!canStorePhotos && upload.value.photos.length) {
     payload.warning =
       "Recensione salvata senza le foto: l'archivio delle immagini non è ancora attivo. Se vuoi pubblicarle, scrivici su WhatsApp.";
