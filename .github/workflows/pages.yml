@@ -34,6 +34,7 @@ jobs:
             --exclude '.github' \
             --exclude '.gitignore' \
             --exclude '.deploy' \
+            --exclude '_site' \
             --exclude '.preview-shots' \
             --exclude '.cloud-attachments' \
             --exclude 'tests' \
