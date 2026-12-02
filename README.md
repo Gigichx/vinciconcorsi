@@ -40,11 +40,11 @@ export CLOUDFLARE_ACCOUNT_ID=3eb6edfefd7821715fb6dd9c8b3af582
 npm run deploy
 ```
 
-Lo script copia in `.deploy/` solo ciò che va pubblicato — niente `documentazione/`, test, configurazioni o segreti — e carica quel contenuto sul progetto Pages `vinciconcorsi`, ramo `main`. Il PDF SEO e la documentazione interna restano nel repository e non sono raggiungibili dal sito.
+Lo script copia in `.deploy/` solo ciò che va pubblicato — niente test, configurazioni o segreti — e carica quel contenuto sul progetto Pages `vinciconcorsi`, ramo `main`.
 
 ### Anteprima GitHub Pages
 
-Il workflow `.github/workflows/pages.yml` pubblica l'anteprima `https://gigichx.github.io/vinciconcorsi/` senza Jekyll né Docker. Copia in `_site/` solo gli asset del sito: `documentazione/`, test, Functions, configurazioni e segreti restano fuori. Il workflow fallisce se `documentazione/` compare nell'artefatto.
+Il workflow `.github/workflows/pages.yml` pubblica l'anteprima `https://gigichx.github.io/vinciconcorsi/` senza Jekyll né Docker. Copia in `_site/` solo gli asset del sito: test, Functions, configurazioni e segreti restano fuori.
 
 ## Controlli
 
@@ -73,7 +73,6 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 - `assets/fonts/`: Bricolage Grotesque, Instrument Sans e Instrument Serif (sole varianti latine, licenza SIL Open Font License), serviti localmente.
 - `assets/vendor/`: Lenis 1.3.27 (MIT) e GSAP 3.15.1 (licenza Standard «No Charge»), copie locali senza CDN; versioni, fonti e licenze in `NOTICE.md`.
 - `tests/`: test delle funzioni di contatto e dei contenuti pubblicati.
-- `documentazione/piano-seo-vinciconcorsi.pdf`: piano SEO operativo (10 pagine), escluso dal deploy.
 - `404.html` e `_redirects`: pagina di errore e 404 per le rotte rimosse.
 
 ## Direzione grafica
@@ -115,7 +114,7 @@ Il modulo non richiede account: chi scrive inserisce nome, cognome, valutazione,
 
 ## Indicizzazione
 
-Le pagine pubbliche sono `index, follow`, con canonical, dati strutturati, `robots.txt` e `sitemap.xml`; la privacy resta `noindex, follow`. Le rotte rimosse rispondono 404 tramite `_redirects` e `404.html`. Il piano operativo è in `documentazione/piano-seo-vinciconcorsi.pdf`; dopo il deploy invia la sitemap in Google Search Console e verifica il dominio.
+Le pagine pubbliche sono `index, follow`, con canonical, dati strutturati, `robots.txt` e `sitemap.xml`; la privacy resta `noindex, follow`. Le rotte rimosse rispondono 404 tramite `_redirects` e `404.html`. Dopo il deploy invia la sitemap in Google Search Console e verifica il dominio.
 
 ## Prima della pubblicazione
 

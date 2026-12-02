@@ -18,7 +18,6 @@ rsync -a "$ROOT/" "$OUT/" \
   --exclude '.preview-shots' \
   --exclude '.cloud-attachments' \
   --exclude 'tests' \
-  --exclude 'documentazione' \
   --exclude 'scripts' \
   --exclude 'node_modules' \
   --exclude '.wrangler' \

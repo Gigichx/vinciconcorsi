@@ -4,7 +4,6 @@
 .cloud-attachments
 functions
 tests
-documentazione
 scripts
 node_modules
 .wrangler

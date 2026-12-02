@@ -2,7 +2,7 @@ name: Anteprima GitHub Pages
 
 # Anteprima statica del sito su GitHub Pages.
 # Non usa Jekyll né Docker: pubblica solo gli asset del sito, senza
-# documentazione interna, test, Functions o configurazioni.
+# test, Functions o configurazioni.
 
 on:
   push:
@@ -38,7 +38,6 @@ jobs:
             --exclude '.preview-shots' \
             --exclude '.cloud-attachments' \
             --exclude 'tests' \
-            --exclude 'documentazione' \
             --exclude 'scripts' \
             --exclude 'functions' \
             --exclude 'node_modules' \
@@ -54,11 +53,6 @@ jobs:
             --exclude 'NOTICE.md' \
             --exclude 'LICENSE-lenis.txt' \
             --exclude '.assetsignore'
-
-          if [ -e _site/documentazione ]; then
-            echo "Errore: documentazione/ non deve essere pubblicata." >&2
-            exit 1
-          fi
 
           echo "Contenuto pubblicato:"
           find _site -maxdepth 1 -mindepth 1 -printf '%f\n' | sort
