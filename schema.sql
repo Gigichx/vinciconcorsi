@@ -1,4 +1,4 @@
--- Schema D1 per le recensioni verificate con Google.
+-- Schema D1 per le recensioni pubbliche.
 -- Eseguire una volta per database:
 --   npm run db:local    (sviluppo, database locale di Wrangler)
 --   npm run db:remote   (produzione, database Cloudflare)
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS reviews (
   body TEXT NOT NULL,
   percorso TEXT,
   rating INTEGER CHECK (rating BETWEEN 1 AND 5),
-  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  status TEXT NOT NULL DEFAULT 'approved' CHECK (status IN ('pending', 'approved', 'rejected')),
   created_at TEXT NOT NULL,
   decided_at TEXT,
   decided_by TEXT

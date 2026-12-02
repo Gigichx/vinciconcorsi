@@ -18,9 +18,9 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://vinciconcorsi.com/#organizzazione","name":"Vinciconcorsi","url":"https://vinciconcorsi.com/","logo":"https://vinciconcorsi.com/assets/img/logo.svg","description":"Preparazione personalizzata ai concorsi delle forze di polizia: test psico-attitudinali e colloquio con la commissione esaminatrice.","areaServed":{"@type":"Country","name":"Italia"},"sameAs":["https://www.instagram.com/vinciconcorsi/","https://www.tiktok.com/@vinciconcorsi","https://www.facebook.com/share/1DbkodjGTd/"]},{"@type":"WebSite","@id":"https://vinciconcorsi.com/#sito","url":"https://vinciconcorsi.com/","name":"Vinciconcorsi","inLanguage":"it-IT","publisher":{"@id":"https://vinciconcorsi.com/#organizzazione"}},{"@type":"FAQPage","@id":"https://vinciconcorsi.com/#domande","mainEntity":[{"@type":"Question","name":"Come si acquista un manuale?","acceptedAnswer":{"@type":"Answer","text":"Si scrive su WhatsApp: si concordano prezzo e disponibilità, il pagamento avviene tramite bonifico e il PDF viene inviato nella stessa conversazione."}},{"@type":"Question","name":"Il manuale è cartaceo?","acceptedAnswer":{"@type":"Answer","text":"No. I materiali sono in formato PDF: non c'è nessuna spedizione."}},{"@type":"Question","name":"Posso vedere il contenuto prima di acquistare?","acceptedAnswer":{"@type":"Answer","text":"Puoi chiedere l'indice dei manuali su WhatsApp. L'anteprima disponibile è l'indice, non il testo completo."}},{"@type":"Question","name":"Come si entra in un gruppo?","acceptedAnswer":{"@type":"Answer","text":"La richiesta si fa su WhatsApp. L'ingresso è soggetto ad approvazione e all'accettazione delle regole del gruppo."}},{"@type":"Question","name":"Ho già provato un concorso: è comunque il posto giusto?","acceptedAnswer":{"@type":"Answer","text":"Sì. Il percorso è pensato anche per chi riprova: si riparte da cosa non ha funzionato, non da zero."}},{"@type":"Question","name":"Quanto costa il manuale?","acceptedAnswer":{"@type":"Answer","text":"I prezzi si comunicano su WhatsApp, insieme a indice e modalità di pagamento: restano aggiornati e non vengono pubblicati sul sito."}},{"@type":"Question","name":"In quanto tempo ricevo il PDF?","acceptedAnswer":{"@type":"Answer","text":"Dopo il bonifico il PDF viene inviato nella stessa conversazione WhatsApp. I tempi si concordano prima dell'acquisto."}},{"@type":"Question","name":"È adatto al concorso che sto preparando?","acceptedAnswer":{"@type":"Answer","text":"I percorsi coprono Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria. Per ogni corpo è disponibile un manuale di preparazione: indice e prezzo si chiedono su WhatsApp."}}]}]}</script>
     <link rel="preload" href="assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/CSS/style.css?v=20261202-1">
+    <link rel="stylesheet" href="assets/CSS/style.css?v=20261202-2">
     <script defer src="assets/vendor/gsap.min.js"></script>
-    <script type="module" src="assets/JS/site.js?v=20261202-1"></script>
+    <script type="module" src="assets/JS/site.js?v=20261202-2"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Salta al contenuto</a>
@@ -355,8 +355,16 @@
             <h2 class="section-title" id="video-title">I contenuti vivono <em>sui canali.</em></h2>
           </header>
 
+          <div class="video-toolbar reveal">
+            <p class="fineprint">Scorri i video</p>
+            <div class="reviews-nav">
+              <button class="reviews-nav-button" type="button" data-videos-prev aria-label="Video precedenti">←</button>
+              <button class="reviews-nav-button" type="button" data-videos-next aria-label="Video successivi">→</button>
+            </div>
+          </div>
+
           <div class="video-feature">
-            <div class="video-cards reveal">
+            <div class="video-cards reveal" data-videos-grid tabindex="0" aria-label="Video: scorri lateralmente">
               <figure class="video-card">
                 <div class="video-card-screen">
                   <video class="video-card-media" poster="assets/img/video-test-e-colloquio.jpg" preload="metadata" controls playsinline>
@@ -466,7 +474,7 @@
             <p class="section-label">Recensioni</p>
             <div class="section-head-body">
               <h2 class="section-title" id="recensioni-title">Le parole di chi <em>c'è passato.</em></h2>
-              <p class="section-aside">Racconti reali di chi ha affrontato il percorso. Puoi raccontare la tua esperienza con il pulsante qui sotto: la pubblichiamo dopo il controllo. Un esito positivo non è una promessa per nessuno.</p>
+              <p class="section-aside">Racconti reali di chi ha affrontato il percorso. Puoi raccontare la tua esperienza con il pulsante qui sotto: la trovi subito nel carosello. Un esito positivo non è una promessa per nessuno.</p>
             </div>
           </header>
 
@@ -564,7 +572,7 @@
                   <label class="review-field" for="review-body">La tua recensione
                     <textarea id="review-body" name="body" minlength="40" maxlength="700" required placeholder="Com'è andato il percorso? Cosa ti è stato utile?"></textarea>
                     <span class="review-counter" data-review-counter>0 / 700</span>
-                    <span class="review-field-hint">Almeno 40 caratteri. La pubblichiamo dopo il controllo.</span>
+                    <span class="review-field-hint">Almeno 40 caratteri. La recensione compare subito nel carosello.</span>
                   </label>
 
                   <label class="review-field" for="review-photos">Foto (facoltative, massimo 3)
@@ -575,7 +583,7 @@
 
                   <label class="review-consent">
                     <input type="checkbox" name="consent" required>
-                    <span>Acconsento alla pubblicazione del nome, della valutazione, del testo e delle foto caricate. La recensione sarà visibile dopo l'approvazione.</span>
+                    <span>Acconsento alla pubblicazione del nome, della valutazione, del testo e delle foto caricate. La recensione sarà visibile subito nel carosello.</span>
                   </label>
 
                   <label class="review-honeypot" aria-hidden="true">Sito
@@ -608,13 +616,13 @@
             </form>
 
             <div class="review-success" data-review-success hidden>
-              <p>Recensione inviata. La pubblichiamo dopo averla controllata: grazie per aver condiviso la tua esperienza.</p>
+              <p>Recensione pubblicata. Grazie per aver condiviso la tua esperienza.</p>
               <button class="btn btn-outline" type="button" data-review-form-close>Chiudi</button>
             </div>
           </div>
 
           <div class="reviews-foot reveal">
-            <p class="fineprint">Nessun risultato è garantito: le recensioni raccontano esperienze personali. La pubblicazione avviene dopo il controllo.</p>
+            <p class="fineprint">Nessun risultato è garantito: le recensioni raccontano esperienze personali.</p>
           </div>
         </div>
       </section>

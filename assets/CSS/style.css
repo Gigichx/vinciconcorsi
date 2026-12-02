@@ -1251,17 +1251,48 @@ svg {
   gap: var(--space-6);
 }
 
-/* Quattro video verticali in fila; sotto, testo e canali si dividono la riga. */
+/* Carosello video: quattro schede visibili sul desktop, poi si scorre. */
+
+.video-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.video-toolbar .fineprint {
+  margin: 0;
+}
 
 .video-cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   align-items: start;
   gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  padding-bottom: var(--space-2);
 }
 
 .video-card {
+  flex: 0 0 calc((100% - 3 * var(--space-4)) / 4);
   margin: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1023px) {
+  .video-card {
+    flex-basis: calc((100% - var(--space-3)) / 2);
+  }
+}
+
+@media (max-width: 719px) {
+  .video-card {
+    flex-basis: 78%;
+  }
 }
 
 .video-card-screen {
@@ -3257,8 +3288,11 @@ html.is-reading-review {
   }
 
   .video-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
+  }
+
+  .video-card {
+    flex-basis: calc((100% - var(--space-3)) / 2);
   }
 
   .video-side {

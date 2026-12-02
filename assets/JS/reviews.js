@@ -553,6 +553,11 @@ export async function setupReviews() {
           form.hidden = true;
           if (success) success.hidden = false;
           if (status) status.textContent = "";
+          if (payload.review && grid) {
+            grid.prepend(cardFor(payload.review));
+            syncCards();
+            syncArrows();
+          }
           form.reset();
           photos = [];
           rating = 0;

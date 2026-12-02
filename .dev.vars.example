@@ -1,18 +1,10 @@
 # Copia questo file in .dev.vars e inserisci i valori reali.
 # .dev.vars non va committato.
 
-# Stringa casuale lunga, almeno 32 caratteri. Genera con:
+# Stringa casuale lunga, almeno 32 caratteri. Serve come salt per l'impronta
+# tecnica che limita gli invii ripetuti.
 #   openssl rand -hex 32
 SESSION_SECRET=
 
-# Password dell'area di moderazione (recensioni-admin). Scegline una lunga.
-ADMIN_PASSWORD=
-
-# Origine usata per i link nelle notifiche.
+# Origine usata per i link.
 APP_ORIGIN=http://localhost:8788
-
-# Approvazione da Telegram (facoltativa). Senza token e chat ID il bot resta
-# spento e le recensioni si approvano da recensioni-admin.
-TELEGRAM_BOT_TOKEN=
-TELEGRAM_CHAT_ID=
-TELEGRAM_WEBHOOK_SECRET=

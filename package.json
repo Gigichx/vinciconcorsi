@@ -7,8 +7,7 @@
     "dev": "wrangler pages dev . --port 8788 --ip 127.0.0.1",
     "db:local": "wrangler d1 execute vinciconcorsi-reviews --local --file=./schema.sql",
     "db:remote": "wrangler d1 execute vinciconcorsi-reviews --remote --file=./schema.sql",
-    "deploy": "wrangler pages deploy .",
-    "telegram:webhook": "node scripts/telegram-webhook.mjs"
+    "deploy": "bash scripts/deploy.sh"
   },
   "devDependencies": {
     "wrangler": "^4.167.0"

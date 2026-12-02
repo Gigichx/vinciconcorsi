@@ -1,5 +1,4 @@
 import { fail, json, sameOrigin } from "../_lib/util.js";
-import { notifyNewReview } from "../_lib/telegram.js";
 import {
   MAX_BODY,
   MAX_PHOTOS,
@@ -21,7 +20,7 @@ const MESSAGES = {
 };
 
 export async function onRequestGet({ env }) {
-  const reviews = await listReviews(env, "approved");
+  const reviews = await listReviews(env);
   return json(
     { reviews },
     { headers: { "cache-control": "public, max-age=60" } },
@@ -44,7 +43,7 @@ export async function onRequestPost(context) {
   const upload = await readUploads(request);
   if (upload.spam) {
     /* Al bot rispondiamo come se fosse andata: nessun dato salvato. */
-    return json({ review: { status: "pending" } }, { status: 201 });
+    return json({ review: { status: "approved" } }, { status: 201 });
   }
   if (upload.error) {
     return fail(400, upload.error, MESSAGES[upload.error] || MESSAGES.form);
@@ -75,10 +74,11 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString();
   const author = `${upload.value.name} ${upload.value.surname}`;
 
+  /* Nessuna approvazione: la recensione è pubblica appena inviata. */
   await env.DB.prepare(
     `INSERT INTO reviews
       (id, google_sub, author_name, body, percorso, rating, status, created_at)
-     VALUES (?, ?, ?, ?, NULL, ?, 'pending', ?)`,
+     VALUES (?, ?, ?, ?, NULL, ?, 'approved', ?)`,
   )
     .bind(id, source, author, upload.value.body, upload.value.rating, now)
     .run();
@@ -122,19 +122,18 @@ export async function onRequestPost(context) {
     }
   }
 
-  const notification = notifyNewReview(env, {
-    id,
-    name: author,
-    percorso: "",
-    rating: upload.value.rating,
-    body: upload.value.body,
-    photos: stored.length,
-  }).catch(() => {});
-
-  if (typeof context.waitUntil === "function") context.waitUntil(notification);
-  else await notification;
-
-  const payload = { review: { status: "pending" } };
+  const payload = {
+    review: {
+      id,
+      name: author,
+      body: upload.value.body,
+      percorso: "",
+      rating: upload.value.rating,
+      status: "approved",
+      createdAt: now,
+      photos: stored.map((item) => ({ id: item.photoId })),
+    },
+  };
   if (!canStorePhotos && upload.value.photos.length) {
     payload.warning =
       "Recensione salvata senza le foto: l'archivio delle immagini non è ancora attivo. Se vuoi pubblicarle, scrivici su WhatsApp.";

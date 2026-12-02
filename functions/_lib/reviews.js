@@ -52,11 +52,6 @@ export function normalizePercorso(value) {
   return PERCORSI.includes(percorso) ? percorso : "";
 }
 
-/** La moderazione usa un solo cookie firmato con il ruolo di amministratore. */
-export function isAdmin(session) {
-  return session?.admin === true;
-}
-
 /** Riconosce JPEG, PNG e WebP dai byte iniziali, non dal tipo dichiarato. */
 export async function detectPhotoType(file) {
   const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
@@ -138,17 +133,13 @@ export async function readUploads(request) {
   };
 }
 
-/** Recensioni pubbliche o, per l'area di moderazione, filtrate per stato. */
-export async function listReviews(env, status) {
-  const query = status
-    ? env.DB.prepare(
-        "SELECT * FROM reviews WHERE status = ? ORDER BY created_at DESC LIMIT 200",
-      ).bind(status)
-    : env.DB.prepare(
-        "SELECT * FROM reviews ORDER BY created_at DESC LIMIT 200",
-      );
-
-  const rows = (await query.all()).results || [];
+/** Recensioni pubbliche: sono tutte approvate, non esiste una coda. */
+export async function listReviews(env) {
+  const rows = (
+    await env.DB.prepare(
+      "SELECT * FROM reviews WHERE status = 'approved' ORDER BY created_at DESC LIMIT 200",
+    ).all()
+  ).results || [];
   if (!rows.length) return [];
 
   const ids = rows.map((row) => row.id);
@@ -175,28 +166,6 @@ export async function listReviews(env, status) {
     rating: Number.isInteger(row.rating) ? row.rating : null,
     status: row.status,
     createdAt: row.created_at,
-    decidedAt: row.decided_at,
     photos: byReview.get(row.id) || [],
   }));
-}
-
-/** Approva o rifiuta una recensione. Con onlyPending non tocca le già decise. */
-export async function setReviewStatus(
-  env,
-  id,
-  status,
-  decidedBy,
-  { onlyPending = false } = {},
-) {
-  if (status !== "approved" && status !== "rejected") return false;
-
-  const query = onlyPending
-    ? "UPDATE reviews SET status = ?, decided_at = ?, decided_by = ? WHERE id = ? AND status = 'pending'"
-    : "UPDATE reviews SET status = ?, decided_at = ?, decided_by = ? WHERE id = ?";
-
-  const result = await env.DB.prepare(query)
-    .bind(status, new Date().toISOString(), decidedBy || "", id)
-    .run();
-
-  return Boolean(result.meta?.changes);
 }

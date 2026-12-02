@@ -9,7 +9,7 @@ Lingua del sito e delle comunicazioni: italiano.
 
 ## Stato al 24 novembre 2026
 
-Il repository contiene l'anteprima completa: homepage, quattro pagine dei percorsi e una pagina di moderazione. Il sito resta statico e senza build (HTML, CSS e JavaScript modulare nativo) con Lenis e GSAP copiati in `assets/vendor`. Alle recensioni con moderazione si aggiungono Cloudflare Pages Functions per il modulo pubblico, il database D1 dei testi e il bucket R2 delle foto; Wrangler è l'unica dipendenza di sviluppo. Hosting previsto: GitHub + Cloudflare Pages. Non è ancora stato pubblicato nulla e il dominio non è stato toccato.
+Il repository contiene: homepage, quattro pagine dei percorsi e la pagina privacy. Il sito resta statico e senza build (HTML, CSS e JavaScript modulare nativo) con Lenis e GSAP copiati in `assets/vendor`. Alle recensioni si aggiungono Cloudflare Pages Functions per il modulo pubblico, il database D1 dei testi e il bucket R2 delle foto; Wrangler è l'unica dipendenza di sviluppo. Hosting previsto: GitHub + Cloudflare Pages. Non è ancora stato pubblicato nulla e il dominio non è stato toccato.
 
 Il 16 novembre 2026 il cliente ha confermato i dati elencati sotto e la nuova direzione grafica è stata implementata come proposta da mostrare, non come identità approvata.
 
@@ -70,7 +70,6 @@ Sei pagine statiche, contenuto completo già nell'HTML:
 - `polizia-di-stato/index.html`
 - `guardia-di-finanza/index.html`
 - `polizia-penitenziaria/index.html`
-- `recensioni-admin/index.html` (moderazione con password, `noindex`, senza dati finché non si accede)
 - `privacy/index.html` (`noindex`: dati pubblicati con il modulo anonimo, conservazione, consenso, rimozione e diritti; nessuna sezione «Titolare del trattamento» dal 02/12/2026)
 
 La pagina dei corpi usa un template coerente (hero, materiali, gruppo, video/social, contatto finale) con contenuti e segno grafico specifici. Non duplicare la homepage né ripetere blocchi di copy identici nelle quattro pagine: se un contenuto è comune, vive nella homepage o in un componente condiviso. Header, footer e fascia di contatto sono l'unica ripetizione ammessa, perché ogni pagina statica deve restare completa senza JavaScript.
@@ -80,12 +79,12 @@ La pagina dei corpi usa un template coerente (hero, materiali, gruppo, video/soc
 - `assets/JS/content.js`: **solo** numero WhatsApp, messaggi delle azioni e mappa `routerKey` del selettore. Il testo pubblicato vive nell'HTML.
 - `assets/JS/site.js`: miglioramento progressivo. Aggiunge la classe `enhanced` per il menu mobile, gestisce il menu (Escape, chiusura al clic, ripristino del focus, chiusura al breakpoint desktop), segna con `aria-current` la sezione in lettura nella nav della homepage, avvia i video delle schede mettendo in pausa gli altri, carica il modulo delle recensioni, gestisce lo scorrimento fluido con Lenis, l'ingresso delle sezioni con GSAP (fallback CSS) e rigenera gli href WhatsApp da `content.js`.
 - `assets/JS/reviews.js`: carosello orizzontale semplice con scorrimento a schede (scroll-snap, frecce precedente/successiva, nessun autoplay), lettura integrale in una finestra per i testi tagliati e modulo pubblico senza account: nome, cognome, valutazione 1–5, testo 40–700 caratteri, fino a tre foto ridimensionate nel browser, campo esca e anteprima della scheda.
-- `functions/`: Pages Functions. `_lib/` contiene sessione firmata HMAC, validazione di nome, cognome, testo, valutazione e foto, query e gestione dello stato; `api/reviews` elenca le approvate e accetta invii anonimi con un limite tecnico per rete; `api/photos/[id]` serve le immagini da R2 solo se approvate o a chi modera; `api/admin/*` gestisce accesso con password, sessione, elenco e decisioni; `api/telegram/webhook` è il canale facoltativo del bot.
+- `functions/`: Pages Functions. `_lib/` contiene sessione firmata HMAC, validazione di nome, cognome, testo, valutazione e foto, query e gestione dello stato; `api/reviews` elenca le recensioni pubblicate e accetta invii anonimi con limite tecnico per rete; `api/photos/[id]` serve le immagini da R2; `api/[...path]` risponde 404 agli endpoint rimossi, comprese le vecchie rotte `/api/auth/*`.
 - `schema.sql`, `wrangler.toml`, `package.json`: schema D1, binding locali/remoti e comandi Wrangler. `.dev.vars.example` è il modello delle credenziali locali; `.dev.vars`, `node_modules` e `.wrangler` restano fuori dal repository.
 - `assets/video/`: `presentazione.mp4` (37 s, 720×1280, in apertura), `test-e-colloquio.mp4` (1:01, 600×1066), `criteri-perito-selettore.mp4` (0:46, 478×850), `preparazione-perito-selettore.mp4` (1:03, 576×1024, 13 MB) e `analisi-individuale.mp4` (0:20, 576×1024, 4,4 MB) nella sezione Video; i poster 9:16 sono in `assets/img/video-*.jpg`. I primi due filmati sono tagliati prima delle code con la locandina e il numero di telefono; negli ultimi due il numero è ancora nella fascia in basso, da rimuovere o tagliare prima del lancio.
 - `assets/vendor/`: Lenis 1.3.27 (MIT) e GSAP 3.15.1 (licenza Standard «No Charge»), copie locali senza CDN; versioni, fonti e licenze in `NOTICE.md` e `LICENSE-lenis.txt`.
 - `assets/JS/whatsapp.mjs`: valida il numero e codifica il messaggio con `encodeURIComponent`.
-- `tests/`: verificano numero e link WhatsApp, indicizzazione e canonical delle pagine pubbliche, `robots.txt` e `sitemap.xml`, il modulo senza Google, assenza di prezzi e link vuoti, un solo `h1` per pagina, `main`, skip link e assenza di `id` duplicati.
+- `tests/`: verificano numero e link WhatsApp, indicizzazione e canonical delle pagine pubbliche, `robots.txt` e `sitemap.xml`, il modulo pubblico delle recensioni, assenza di prezzi e link vuoti, un solo `h1` per pagina, `main`, skip link e assenza di `id` duplicati.
 
 Regole tecniche:
 
@@ -94,8 +93,8 @@ Regole tecniche:
 - CSS e JavaScript si caricano con un parametro di versione: `assets/CSS/style.css?v=20261123-8` e `assets/JS/site.js?v=20261123-8` (`../assets/...?v=20261123-8` dalle pagine interne). GitHub Pages serve gli asset con dieci minuti di cache e senza il parametro un telefono può continuare a usare il CSS o il JavaScript vecchio. **A ogni modifica di `assets/CSS/style.css` o `assets/JS/site.js` alzare la versione in tutte e quattro le pagine HTML**, con lo stesso valore ovunque: la data del giorno in forma `?v=AAAAMMGG` (a più modifiche nello stesso giorno, `?v=AAAAMMGG-2`, `-3`…). `content.js` e `whatsapp.mjs` sono importati da `site.js` con un URL proprio: se cambiano, aggiungere lo stesso `?v=` ai loro import in `site.js`.
 - Il numero WhatsApp non compare come testo né come link `tel:`: resta solo negli href dei link `wa.me`. Il test controlla che non torni visibile.
 - Il contenuto deve restare leggibile e navigabile senza JavaScript. Non introdurre testi vecchi nell'HTML.
-- Niente framework, build, CMS o dipendenze non necessarie. L'unico backend è quello delle recensioni (`functions/`, Cloudflare Pages Functions con D1 e R2, Google OAuth); le sole librerie restano Lenis e GSAP in `assets/vendor`, copiati in locale e senza CDN.
-- Le recensioni inviate dal pubblico non sono mai fidate: nome e identità vengono dalla sessione Google verificata sul server, il testo è trattato come testo (mai HTML), le foto sono validate dai byte iniziali e restano in attesa di approvazione. Le mutazioni richiedono stessa origine e cookie `HttpOnly`; l'email non viene salvata né pubblicata.
+- Niente framework, build, CMS o dipendenze non necessarie. L'unico backend è quello delle recensioni (`functions/`, Cloudflare Pages Functions con D1 e R2); le sole librerie restano Lenis e GSAP in `assets/vendor`, copiati in locale e senza CDN.
+- Le recensioni inviate dal pubblico non sono mai fidate: nome, cognome, testo e valutazione sono validati sul server, il testo è trattato come testo (mai HTML), le foto sono validate dai byte iniziali. Non esiste approvazione: la recensione è pubblicata subito, con campo esca e limite di tre invii nelle 24 ore per impronta di rete. Le mutazioni richiedono stessa origine; nessuna email viene chiesta o salvata.
 - Non caricare nel repository il CSV o le risposte integrali del cliente: contengono dati privati.
 
 ## Direzione grafica adottata (18/11/2026)
@@ -117,12 +116,12 @@ Proposta per l'anteprima, da validare con il cliente.
 
 ## Contenuti e vincoli di lancio
 
-- La barra di anteprima in cima alle pagine è stata rimossa il 01/12/2026, insieme ai testi «Anteprima» e alle meta description che la citavano. Resta la barra «Area riservata» di `recensioni-admin/` (classi `.page-bar`/`.page-bar-dot`).
+- La barra di anteprima in cima alle pagine è stata rimossa il 01/12/2026, insieme ai testi «Anteprima» e alle meta description che la citavano. La barra «Area riservata» di `recensioni-admin/` è stata rimossa il 02/12/2026 insieme alla pagina.
 - Il numero di telefono non è pubblicato come testo: l'unico contatto visibile è il pulsante WhatsApp.
 - Barra WhatsApp fissa in basso su mobile (max 960 px), con padding del body per non coprire il footer.
 - Selettore WhatsApp in homepage: due scelte (percorso e necessità) generano il messaggio; resta `hidden` senza JavaScript.
 - FAQ con le obiezioni d'acquisto (prezzo, tempi, idoneità) e passi d'acquisto in tre tempi nella sezione manuali.
-- Dal 02/12/2026 le pagine pubbliche sono `index, follow` con canonical, dati strutturati, `robots.txt` e `sitemap.xml`; resta `noindex, nofollow` la sola moderazione.
+- Dal 02/12/2026 le pagine pubbliche sono `index, follow` con canonical, dati strutturati, `robots.txt` e `sitemap.xml`; la privacy resta `noindex, follow`.
 - Nessun analytics, pixel, checkout o pagamento integrato. Nessuna pubblicazione in produzione, nessuna modifica al dominio.
 - Nessun prezzo nel sito; nessun video o player finto; nessun link vuoto o `href="#"`.
 - Le copertine dei manuali sono quelle reali fornite dal cliente (edizione novembre 2026); nessun titolo è indicato come in preparazione.
@@ -232,5 +231,7 @@ Incorporare i dati approvati; validare catalogo, contatti, gruppi, video e socia
 - 02/12/2026 · Moderazione da Telegram, facoltativa e spenta finché mancano le variabili: a ogni recensione inviata il Worker manda al bot privato nome, percorso, voto e un estratto (mai le foto), con i pulsanti «Approva»/«Rifiuta» e il link all'area riservata. Il webhook `/api/telegram/webhook` verifica `X-Telegram-Bot-Api-Secret-Token` a tempo costante, accetta solo i chat ID elencati in `TELEGRAM_CHAT_ID` e decide solo recensioni ancora `pending`, così due tocchi non si sovrascrivono. La notifica passa da `context.waitUntil` e non blocca mai il salvataggio: senza `TELEGRAM_BOT_TOKEN` il sito si comporta come prima. `TELEGRAM_BOT_TOKEN` e `TELEGRAM_WEBHOOK_SECRET` sono segreti del progetto Pages, `TELEGRAM_CHAT_ID` una variabile; il webhook si registra con `npm run telegram:webhook`. La privacy cita il passaggio dei dati a Telegram; il bot non è attivo finché il titolare non configura le variabili.
 
 - 02/12/2026 · Recensioni senza Google: via l'accesso Google, la moderazione per email e la pagina privacy impostata sulla verifica dell'account. Il modulo pubblico raccoglie nome, cognome, valutazione, testo e fino a tre foto senza account, con campo esca e limite di tre invii al giorno per impronta tecnica della rete (non l'IP); la recensione resta `pending` e si approva da `recensioni-admin/` con la password in `ADMIN_PASSWORD`, cookie firmato `vc_session`. La sezione è un carosello orizzontale semplice con scroll-snap e frecce, niente autoplay. La privacy è stata riscritta e la sezione «Titolare del trattamento — Dati da completare» è stata rimossa su richiesta del cliente. Nel footer di tutte le pagine pubbliche c'è il credito «Creato da Luigi Lattanzio» con link a `https://gigichx.github.io/portfolio/`. Inizio indicizzazione: `noindex` rimosso dalle pagine pubbliche (la moderazione resta `noindex`), canonical, Open Graph, dati strutturati Organization/WebSite/FAQPage e Service/BreadcrumbList, `robots.txt` e `sitemap.xml`; la sitemap va inviata a Google Search Console. La posizione nei risultati non è garantita: servono contenuti, tempo e link in ingresso.
+
+- 02/12/2026 · Nessuna approvazione, da nessuna parte: rimossi l'area di moderazione `recensioni-admin/`, le API `api/admin/*`, il bot Telegram e il segreto `ADMIN_PASSWORD` dal progetto Pages. La recensione è `approved` appena inviata, le foto sono pubbliche con lei e la privacy non parla più di coda di approvazione. Restano il campo esca e il limite di tre invii nelle 24 ore per impronta di rete. Gli endpoint rimossi rispondono 404 JSON tramite `api/[[path]]`; `_redirects` e `404.html` coprono le vecchie pagine. La sezione Video è un carosello a schede con quattro video visibili sul desktop e frecce, pronta per i nuovi filmati. Piano SEO operativo (10 pagine) in `documentazione/piano-seo-vinciconcorsi.pdf`: il deploy usa `scripts/deploy.sh`, che copia solo gli asset pubblici in `.deploy/`, perché il caricamento diretto non applica `.assetsignore`.
 
 Da registrare quando confermate: identità visiva approvata, gestione video, dominio e processo di deploy, perimetro del lancio, dati legali.

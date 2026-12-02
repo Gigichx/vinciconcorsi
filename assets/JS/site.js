@@ -1,6 +1,6 @@
 import { routerKey, waMessages, whatsappNumber } from "./content.js?v=20261124-3";
 import { createWhatsAppUrl } from "./whatsapp.mjs";
-import { setupReviews } from "./reviews.js?v=20261202-1";
+import { setupReviews } from "./reviews.js?v=20261202-2";
 
 const root = document.documentElement;
 const prefersReducedMotion = () =>
@@ -223,6 +223,41 @@ function setupReveal() {
 }
 
 /**
+ * Carosello dei video: scorrimento a schede con frecce, senza autoplay.
+ */
+function setupVideoCarousel() {
+  const grid = document.querySelector("[data-videos-grid]");
+  if (!grid) return;
+  const prev = document.querySelector("[data-videos-prev]");
+  const next = document.querySelector("[data-videos-next]");
+
+  const step = (direction) => {
+    const card = grid.querySelector(".video-card");
+    const gap = parseFloat(getComputedStyle(grid).columnGap || "0") || 0;
+    const width = (card?.getBoundingClientRect().width || grid.clientWidth) + gap;
+    grid.scrollBy({
+      left: direction * width,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  };
+
+  const sync = () => {
+    if (!prev || !next) return;
+    const max = grid.scrollWidth - grid.clientWidth - 2;
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft >= max;
+  };
+
+  prev?.addEventListener("click", () => step(-1));
+  next?.addEventListener("click", () => step(1));
+  grid.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
+}
+
+/**
  * Selettore della homepage: due scelte e il link WhatsApp cambia messaggio.
  * Senza JavaScript il blocco resta nascosto e valgono i pulsanti statici.
  */
@@ -255,6 +290,7 @@ setupHeroVideo();
 setupVideoCards();
 setupNavCurrent();
 setupRouter();
+setupVideoCarousel();
 setupReviews();
 setupReveal();
 setupSmoothScroll();
