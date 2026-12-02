@@ -42,6 +42,10 @@ npm run deploy
 
 Lo script copia in `.deploy/` solo ciò che va pubblicato — niente `documentazione/`, test, configurazioni o segreti — e carica quel contenuto sul progetto Pages `vinciconcorsi`, ramo `main`. Il PDF SEO e la documentazione interna restano nel repository e non sono raggiungibili dal sito.
 
+### Anteprima GitHub Pages
+
+Il workflow `.github/workflows/pages.yml` pubblica l'anteprima `https://gigichx.github.io/vinciconcorsi/` senza Jekyll né Docker. Copia in `_site/` solo gli asset del sito: `documentazione/`, test, Functions, configurazioni e segreti restano fuori. Il workflow fallisce se `documentazione/` compare nell'artefatto.
+
 ## Controlli
 
 ```sh
