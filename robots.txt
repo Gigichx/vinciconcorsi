@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /recensioni-admin/
+
+Sitemap: https://vinciconcorsi.com/sitemap.xml

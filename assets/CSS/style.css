@@ -1251,17 +1251,48 @@ svg {
   gap: var(--space-6);
 }
 
-/* Quattro video verticali in fila; sotto, testo e canali si dividono la riga. */
+/* Carosello video: quattro schede visibili sul desktop, poi si scorre. */
+
+.video-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.video-toolbar .fineprint {
+  margin: 0;
+}
 
 .video-cards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   align-items: start;
   gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  padding-bottom: var(--space-2);
 }
 
 .video-card {
+  flex: 0 0 calc((100% - 3 * var(--space-4)) / 4);
   margin: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1023px) {
+  .video-card {
+    flex-basis: calc((100% - var(--space-3)) / 2);
+  }
+}
+
+@media (max-width: 719px) {
+  .video-card {
+    flex-basis: 78%;
+  }
 }
 
 .video-card-screen {
@@ -1486,32 +1517,110 @@ dei canali riempiono l'altezza delle schede e non resta bianco sotto il testo. *
   margin: 0;
 }
 
-/* Griglia: tre colonne quando c'è spazio, poi due e una. Le schede di una
-   riga hanno la stessa altezza; il testo oltre sette righe si taglia. */
+/* Carosello: scorrimento orizzontale nativo, una scheda alla volta. */
+.reviews-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.reviews-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.reviews-nav-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.reviews-nav-button:hover {
+  border-color: var(--ink);
+}
+
+.reviews-nav-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: var(--space-4);
   align-items: stretch;
   margin: 0;
-  padding: 0;
+  padding: 2px 2px var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
   list-style: none;
 }
 
 .reviews-grid > li {
+  flex: 0 0 clamp(17rem, 32vw, 24rem);
   min-width: 0;
-}
-
-@media (max-width: 1099px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  scroll-snap-align: start;
 }
 
 @media (max-width: 719px) {
-  .reviews-grid {
+  .reviews-grid > li {
+    flex-basis: min(86%, 21rem);
+  }
+}
+
+/* Modulo: nome e cognome sulla stessa riga quando c'è spazio. */
+.review-name-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 520px) {
+  .review-name-fields {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.review-field input[type="text"],
+.review-field input[type="password"] {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.review-field input[type="text"]:focus,
+.review-field input[type="password"]:focus {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 1px;
+}
+
+/* Campo esca: fuori schermo, invisibile e non raggiungibile da tastiera. */
+.review-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.footer-credit {
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
 }
 
 /* Scheda: altezza uniforme nella riga, testo tagliato con «Leggi tutto». */
@@ -2171,11 +2280,6 @@ html.is-reading-review {
 }
 
 @media (max-width: 719px) {
-  .reviews-summary {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .review-card {
     padding: 1.15rem;
   }
@@ -3184,8 +3288,11 @@ html.is-reading-review {
   }
 
   .video-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
+  }
+
+  .video-card {
+    flex-basis: calc((100% - var(--space-3)) / 2);
   }
 
   .video-side {

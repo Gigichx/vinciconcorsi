@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT="$ROOT/.deploy"
+
+: "${CLOUDFLARE_ACCOUNT_ID:?esporta CLOUDFLARE_ACCOUNT_ID prima del deploy}"
+
+rm -rf "$OUT"
+mkdir -p "$OUT"
+
+# Il caricamento diretto di Pages non applica .assetsignore: si pubblica solo
+# ciò che deve essere raggiungibile dal sito.
+rsync -a "$ROOT/" "$OUT/" \
+  --exclude '.git' \
+  --exclude '.gitignore' \
+  --exclude '.deploy' \
+  --exclude '.preview-shots' \
+  --exclude '.cloud-attachments' \
+  --exclude 'tests' \
+  --exclude 'documentazione' \
+  --exclude 'scripts' \
+  --exclude 'node_modules' \
+  --exclude '.wrangler' \
+  --exclude '.dev.vars' \
+  --exclude '.dev.vars.*' \
+  --exclude 'schema.sql' \
+  --exclude 'wrangler.toml' \
+  --exclude 'package.json' \
+  --exclude 'package-lock.json' \
+  --exclude 'README.md' \
+  --exclude 'CLAUDE.md' \
+  --exclude 'NOTICE.md' \
+  --exclude 'LICENSE-lenis.txt' \
+  --exclude '.assetsignore'
+
+cd "$OUT"
+exec npx --prefix "$ROOT" wrangler pages deploy . \
+  --project-name=vinciconcorsi --branch=main --commit-dirty=true "$@"

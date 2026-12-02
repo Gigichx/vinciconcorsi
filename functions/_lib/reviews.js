@@ -37,18 +37,19 @@ export function validateRating(value) {
   return { value: rating };
 }
 
+/** Nome e cognome: testo semplice, senza numeri né HTML. */
+export function validateName(value, { min = 2, max = 60 } = {}) {
+  const name = String(value || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (name.length < min || name.length > max) return { error: "name" };
+  if (!/^[A-Za-zÀ-ÖØ-öø-ÿ'’ .-]+$/u.test(name)) return { error: "name" };
+  return { value: name };
+}
+
 export function normalizePercorso(value) {
   const percorso = String(value || "").trim();
   return PERCORSI.includes(percorso) ? percorso : "";
-}
-
-export function isAdmin(session, env) {
-  if (!session?.email) return false;
-  const allowed = String(env.ADMIN_EMAILS || "")
-    .split(",")
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean);
-  return allowed.includes(session.email.toLowerCase());
 }
 
 /** Riconosce JPEG, PNG e WebP dai byte iniziali, non dal tipo dichiarato. */
@@ -89,6 +90,14 @@ export async function readUploads(request) {
     return { error: "form" };
   }
 
+  /* Campo esca: i bot lo compilano, le persone non lo vedono. */
+  if (String(form.get("website") || "").trim()) return { spam: true };
+
+  const name = validateName(form.get("name"));
+  if (name.error) return { error: "name" };
+  const surname = validateName(form.get("surname"));
+  if (surname.error) return { error: "name" };
+
   const body = validateBody(form.get("body"));
   if (body.error) return { error: body.error };
 
@@ -115,25 +124,22 @@ export async function readUploads(request) {
 
   return {
     value: {
+      name: name.value,
+      surname: surname.value,
       body: body.value,
-      percorso: normalizePercorso(form.get("percorso")),
       rating: rating.value,
       photos: uploads,
     },
   };
 }
 
-/** Recensioni pubbliche o, per l'area di moderazione, filtrate per stato. */
-export async function listReviews(env, status) {
-  const query = status
-    ? env.DB.prepare(
-        "SELECT * FROM reviews WHERE status = ? ORDER BY created_at DESC LIMIT 200",
-      ).bind(status)
-    : env.DB.prepare(
-        "SELECT * FROM reviews ORDER BY created_at DESC LIMIT 200",
-      );
-
-  const rows = (await query.all()).results || [];
+/** Recensioni pubbliche: sono tutte approvate, non esiste una coda. */
+export async function listReviews(env) {
+  const rows = (
+    await env.DB.prepare(
+      "SELECT * FROM reviews WHERE status = 'approved' ORDER BY created_at DESC LIMIT 200",
+    ).all()
+  ).results || [];
   if (!rows.length) return [];
 
   const ids = rows.map((row) => row.id);
@@ -160,8 +166,6 @@ export async function listReviews(env, status) {
     rating: Number.isInteger(row.rating) ? row.rating : null,
     status: row.status,
     createdAt: row.created_at,
-    decidedAt: row.decided_at,
     photos: byReview.get(row.id) || [],
   }));
 }
-

@@ -3,15 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content="Vinciconcorsi: preparazione personalizzata ai test psico-attitudinali e al colloquio per Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria.">
+        <meta name="robots" content="index, follow">
+    <meta name="description" content="Preparazione personalizzata ai concorsi di Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria: test psico-attitudinali, colloquio e manuali in PDF.">
     <meta name="theme-color" content="#fffdf8">
-    <title>Vinciconcorsi — Il tuo futuro. Il tuo impegno. Il prossimo passo.</title>
+    <title>Preparazione concorsi Carabinieri, Polizia e Finanza — Vinciconcorsi</title>
+    <link rel="canonical" href="https://vinciconcorsi.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vinciconcorsi">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Preparazione concorsi Carabinieri, Polizia e Finanza — Vinciconcorsi">
+    <meta property="og:description" content="Preparazione personalizzata ai concorsi di Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria: test psico-attitudinali, colloquio e manuali in PDF.">
+    <meta property="og:url" content="https://vinciconcorsi.com/">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://vinciconcorsi.com/#organizzazione","name":"Vinciconcorsi","url":"https://vinciconcorsi.com/","logo":"https://vinciconcorsi.com/assets/img/logo.svg","description":"Preparazione personalizzata ai concorsi delle forze di polizia: test psico-attitudinali e colloquio con la commissione esaminatrice.","areaServed":{"@type":"Country","name":"Italia"},"sameAs":["https://www.instagram.com/vinciconcorsi/","https://www.tiktok.com/@vinciconcorsi","https://www.facebook.com/share/1DbkodjGTd/"]},{"@type":"WebSite","@id":"https://vinciconcorsi.com/#sito","url":"https://vinciconcorsi.com/","name":"Vinciconcorsi","inLanguage":"it-IT","publisher":{"@id":"https://vinciconcorsi.com/#organizzazione"}},{"@type":"FAQPage","@id":"https://vinciconcorsi.com/#domande","mainEntity":[{"@type":"Question","name":"Come si acquista un manuale?","acceptedAnswer":{"@type":"Answer","text":"Si scrive su WhatsApp: si concordano prezzo e disponibilità, il pagamento avviene tramite bonifico e il PDF viene inviato nella stessa conversazione."}},{"@type":"Question","name":"Il manuale è cartaceo?","acceptedAnswer":{"@type":"Answer","text":"No. I materiali sono in formato PDF: non c'è nessuna spedizione."}},{"@type":"Question","name":"Posso vedere il contenuto prima di acquistare?","acceptedAnswer":{"@type":"Answer","text":"Puoi chiedere l'indice dei manuali su WhatsApp. L'anteprima disponibile è l'indice, non il testo completo."}},{"@type":"Question","name":"Come si entra in un gruppo?","acceptedAnswer":{"@type":"Answer","text":"La richiesta si fa su WhatsApp. L'ingresso è soggetto ad approvazione e all'accettazione delle regole del gruppo."}},{"@type":"Question","name":"Ho già provato un concorso: è comunque il posto giusto?","acceptedAnswer":{"@type":"Answer","text":"Sì. Il percorso è pensato anche per chi riprova: si riparte da cosa non ha funzionato, non da zero."}},{"@type":"Question","name":"Quanto costa il manuale?","acceptedAnswer":{"@type":"Answer","text":"I prezzi si comunicano su WhatsApp, insieme a indice e modalità di pagamento: restano aggiornati e non vengono pubblicati sul sito."}},{"@type":"Question","name":"In quanto tempo ricevo il PDF?","acceptedAnswer":{"@type":"Answer","text":"Dopo il bonifico il PDF viene inviato nella stessa conversazione WhatsApp. I tempi si concordano prima dell'acquisto."}},{"@type":"Question","name":"È adatto al concorso che sto preparando?","acceptedAnswer":{"@type":"Answer","text":"I percorsi coprono Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria. Per ogni corpo è disponibile un manuale di preparazione: indice e prezzo si chiedono su WhatsApp."}}]}]}</script>
     <link rel="preload" href="assets/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/CSS/style.css?v=20261201-2">
+    <link rel="stylesheet" href="assets/CSS/style.css?v=20261202-2">
     <script defer src="assets/vendor/gsap.min.js"></script>
-    <script type="module" src="assets/JS/site.js?v=20261201-2"></script>
+    <script type="module" src="assets/JS/site.js?v=20261202-2"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Salta al contenuto</a>
@@ -346,8 +355,16 @@
             <h2 class="section-title" id="video-title">I contenuti vivono <em>sui canali.</em></h2>
           </header>
 
+          <div class="video-toolbar reveal">
+            <p class="fineprint">Scorri i video</p>
+            <div class="reviews-nav">
+              <button class="reviews-nav-button" type="button" data-videos-prev aria-label="Video precedenti">←</button>
+              <button class="reviews-nav-button" type="button" data-videos-next aria-label="Video successivi">→</button>
+            </div>
+          </div>
+
           <div class="video-feature">
-            <div class="video-cards reveal">
+            <div class="video-cards reveal" data-videos-grid tabindex="0" aria-label="Video: scorri lateralmente">
               <figure class="video-card">
                 <div class="video-card-screen">
                   <video class="video-card-media" poster="assets/img/video-test-e-colloquio.jpg" preload="metadata" controls playsinline>
@@ -457,25 +474,19 @@
             <p class="section-label">Recensioni</p>
             <div class="section-head-body">
               <h2 class="section-title" id="recensioni-title">Le parole di chi <em>c'è passato.</em></h2>
-              <p class="section-aside">Racconti reali di chi ha affrontato il percorso. Pubblichiamo anche gli esiti, quando i candidati scelgono di raccontarli. Puoi aggiungere il tuo accedendo con Google: un esito positivo non è una promessa per nessuno.</p>
+              <p class="section-aside">Racconti reali di chi ha affrontato il percorso. Puoi raccontare la tua esperienza con il pulsante qui sotto: la trovi subito nel carosello. Un esito positivo non è una promessa per nessuno.</p>
             </div>
           </header>
 
-          <div class="reviews-summary reveal" data-reviews-summary>
-            <div class="reviews-score" data-reviews-score hidden>
-              <p class="reviews-score-value" data-reviews-average></p>
-              <div class="reviews-score-body">
-                <p class="reviews-stars" data-reviews-stars aria-hidden="true"></p>
-                <p class="reviews-score-label" data-reviews-count></p>
-              </div>
-            </div>
-            <div class="reviews-summary-cta">
-              <button class="btn btn-primary" type="button" data-review-write>Scrivi una recensione</button>
-              <p class="fineprint">Accesso con Google, due minuti. La pubblichiamo dopo il controllo.</p>
+          <div class="reviews-toolbar reveal">
+            <button class="btn btn-primary" type="button" data-review-write aria-expanded="false">Scrivi una recensione</button>
+            <div class="reviews-nav" aria-label="Scorri le recensioni">
+              <button class="reviews-nav-button" type="button" data-reviews-prev aria-label="Recensioni precedenti">←</button>
+              <button class="reviews-nav-button" type="button" data-reviews-next aria-label="Recensioni successive">→</button>
             </div>
           </div>
 
-          <ul class="reviews-grid reveal" data-reviews-grid>
+          <ul class="reviews-grid reveal" data-reviews-grid tabindex="0" aria-label="Recensioni: scorri lateralmente">
             <li>
               <figure class="review-card review-static">
                 <span class="review-mark" aria-hidden="true">“</span>
@@ -535,22 +546,18 @@
               <button class="reviews-form-close" type="button" data-review-form-close aria-label="Chiudi il modulo">Chiudi</button>
             </div>
 
-            <div data-review-gate>
-              <p class="review-form-lede">Chi ha fatto il percorso può raccontarlo qui: il nome del tuo account Google accompagna il testo e l'identità resta verificabile. Non pubblichiamo la tua email.</p>
-              <ol class="review-form-steps">
-                <li>Accedi con Google.</li>
-                <li>Scrivi la recensione, scegli percorso e stelle e allega fino a tre foto.</li>
-                <li>La pubblichiamo dopo il controllo: prima non è visibile a nessuno.</li>
-              </ol>
-              <p class="review-form-note">Prima di accedere puoi leggere la <a href="privacy/">privacy delle recensioni</a>: che cosa pubblichiamo, dove restano i dati e come chiedere la rimozione.</p>
-              <a class="btn btn-google" data-review-login href="api/auth/google/start?next=%2F%3Frecensione%3Dlogin%23recensioni">Continua con Google</a>
-            </div>
-
-            <form data-review-form-el hidden>
-              <p class="review-form-user">Firmi come <strong data-review-user></strong>. <button class="review-link-button" type="button" data-review-logout>Non sei tu?</button></p>
-
+            <form data-review-form-el>
               <div class="reviews-form-layout">
                 <div class="reviews-form-fields">
+                  <div class="review-name-fields">
+                    <label class="review-field" for="review-name">Nome
+                      <input id="review-name" name="name" type="text" maxlength="60" required autocomplete="given-name">
+                    </label>
+                    <label class="review-field" for="review-surname">Cognome
+                      <input id="review-surname" name="surname" type="text" maxlength="60" required autocomplete="family-name">
+                    </label>
+                  </div>
+
                   <fieldset class="review-rating">
                     <legend>La tua valutazione</legend>
                     <div class="review-stars-picker" data-review-rating role="radiogroup" aria-label="Valutazione da 1 a 5 stelle">
@@ -560,24 +567,12 @@
                       <button type="button" role="radio" aria-checked="false" data-rating="4" aria-label="4 stelle">★</button>
                       <button type="button" role="radio" aria-checked="false" data-rating="5" aria-label="5 stelle">★</button>
                     </div>
-                    <span class="review-field-hint">Serve per la media delle recensioni verificate.</span>
                   </fieldset>
 
                   <label class="review-field" for="review-body">La tua recensione
                     <textarea id="review-body" name="body" minlength="40" maxlength="700" required placeholder="Com'è andato il percorso? Cosa ti è stato utile?"></textarea>
                     <span class="review-counter" data-review-counter>0 / 700</span>
-                    <span class="review-field-hint">Almeno 40 caratteri. Nella scheda il testo si legge per intero.</span>
-                  </label>
-
-                  <label class="review-field" for="review-path">Percorso
-                    <select id="review-path" name="percorso">
-                      <option value="">Non specificato</option>
-                      <option>Carabinieri</option>
-                      <option>Polizia di Stato</option>
-                      <option>Guardia di Finanza</option>
-                      <option>Polizia Penitenziaria</option>
-                      <option>Altro</option>
-                    </select>
+                    <span class="review-field-hint">Almeno 40 caratteri. La recensione compare subito nel carosello.</span>
                   </label>
 
                   <label class="review-field" for="review-photos">Foto (facoltative, massimo 3)
@@ -588,10 +583,19 @@
 
                   <label class="review-consent">
                     <input type="checkbox" name="consent" required>
-                    <span>Acconsento alla pubblicazione del testo, del mio nome, della valutazione e delle foto caricate. La recensione sarà visibile a tutti dopo l'approvazione.</span>
+                    <span>Acconsento alla pubblicazione del nome, della valutazione, del testo e delle foto caricate. La recensione sarà visibile subito nel carosello.</span>
                   </label>
 
-                  <p class="review-form-note"><a href="privacy/">Come trattiamo testo, nome e foto</a></p>
+                  <label class="review-honeypot" aria-hidden="true">Sito
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                  </label>
+
+                  <p class="review-form-note">Leggi la <a href="privacy/">privacy delle recensioni</a>: che cosa pubblichiamo, dove restano i dati e come chiedere la rimozione.</p>
+                  <p class="review-form-status" data-review-status role="status"></p>
+
+                  <div class="review-form-actions">
+                    <button class="btn btn-primary" type="submit">Invia recensione</button>
+                  </div>
                 </div>
 
                 <aside class="reviews-form-aside" aria-label="Anteprima della scheda">
@@ -600,25 +604,19 @@
                     <div class="review-preview-head">
                       <span class="review-avatar" data-preview-avatar aria-hidden="true">·</span>
                       <div>
-                        <span class="review-preview-name" data-preview-name>Il tuo nome</span>
+                        <span class="review-preview-name" data-preview-name>Nome e cognome</span>
                         <span class="review-preview-stars" data-preview-stars aria-hidden="true"></span>
                       </div>
                     </div>
                     <blockquote class="review-preview-quote is-empty" data-preview-quote>Il testo della recensione comparirà qui mentre scrivi.</blockquote>
-                    <figcaption class="review-preview-role" data-preview-role>Recensione Google</figcaption>
+                    <figcaption class="review-preview-role">Recensione</figcaption>
                   </figure>
                 </aside>
-              </div>
-
-              <p class="review-form-status" data-review-status role="status"></p>
-
-              <div class="review-form-actions">
-                <button class="btn btn-primary" type="submit">Invia recensione</button>
               </div>
             </form>
 
             <div class="review-success" data-review-success hidden>
-              <p>Recensione inviata. La pubblichiamo dopo averla controllata: grazie per aver condiviso la tua esperienza.</p>
+              <p>Recensione pubblicata. Grazie per aver condiviso la tua esperienza.</p>
               <button class="btn btn-outline" type="button" data-review-form-close>Chiudi</button>
             </div>
           </div>
@@ -794,6 +792,7 @@
         <div class="footer-bottom">
           <p><strong>Vinciconcorsi</strong> è un'iniziativa indipendente: non è collegata ai Carabinieri, alla Polizia di Stato, alla Guardia di Finanza, alla Polizia Penitenziaria né ad altri enti istituzionali.</p>
           <p><a href="privacy/">Privacy delle recensioni</a> · Vinciconcorsi · 2026</p>
+          <p class="footer-credit">Creato da <a href="https://gigichx.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Luigi Lattanzio</a></p>
         </div>
       </div>
     </footer>
