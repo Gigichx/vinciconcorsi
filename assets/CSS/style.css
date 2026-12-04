@@ -2748,6 +2748,19 @@ html.is-reading-review {
   gap: var(--space-6);
 }
 
+.body-video {
+  margin-top: var(--space-6);
+}
+
+.body-social {
+  max-width: 760px;
+  margin-top: var(--space-6);
+}
+
+.body-social .body-note {
+  margin-top: var(--space-4);
+}
+
 .body-split .section-label {
   margin-bottom: 1.1rem;
 }

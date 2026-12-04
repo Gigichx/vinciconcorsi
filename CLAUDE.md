@@ -7,7 +7,7 @@ Questo file è il riferimento operativo del progetto: leggilo prima di pianifica
 Repository: https://github.com/Gigichx/vinciconcorsi
 Lingua del sito e delle comunicazioni: italiano.
 
-## Stato al 24 novembre 2026
+## Stato al 4 dicembre 2026
 
 Il repository contiene: homepage, quattro pagine dei percorsi e la pagina privacy. Il sito resta statico e senza build (HTML, CSS e JavaScript modulare nativo) con Lenis e GSAP copiati in `assets/vendor`. Alle recensioni si aggiungono Cloudflare Pages Functions per il modulo pubblico, il database D1 dei testi e il bucket R2 delle foto; Wrangler è l'unica dipendenza di sviluppo. Hosting previsto: GitHub + Cloudflare Pages. Non è ancora stato pubblicato nulla e il dominio non è stato toccato.
 
@@ -52,7 +52,7 @@ Il 16 novembre 2026 il cliente ha confermato i dati elencati sotto e la nuova di
 
 ### Video
 
-- Cinque filmati locali in `assets/video/`: presentazione (37 s), Test e colloquio (1:01), I sei criteri del perito (0:46), Preparazione e perito (1:03, aggiunto il 23/11/2026), Analisi individuale (0:20, aggiunto il 23/11/2026). Alcuni contenuti restano riservati e non vengono pubblicati.
+- Trentasei filmati usati nelle pagine: la presentazione in apertura, nove schede nella home, dodici in Carabinieri, otto in Polizia di Stato e sei in Guardia di Finanza; Polizia Penitenziaria resta senza video dedicati. Tutti i filmati pubblicati sono stati ripuliti dal numero in sovrimpressione: fascia bassa tagliata, card finali coperte o tagliate, `33` tagliato a 62 s prima della promo con prezzo, numero e divisa. `01` (divise e stemma nella simulazione) e `34` (duplicato di `03`) esclusi. Alcuni contenuti restano riservati e non vengono pubblicati.
 - In anteprima: sezione video visibile e raggiungibile dall'alto, collegamenti ai canali reali, nessun player finto, nessuna area riservata.
 
 ## Informazioni ancora da confermare
@@ -81,7 +81,7 @@ La pagina dei corpi usa un template coerente (hero, materiali, gruppo, video/soc
 - `assets/JS/reviews.js`: carosello orizzontale semplice con scorrimento a schede (scroll-snap, frecce precedente/successiva, nessun autoplay), lettura integrale in una finestra per i testi tagliati e modulo pubblico senza account: nome, cognome, valutazione 1–5, testo 40–700 caratteri, fino a tre foto ridimensionate nel browser, campo esca e anteprima della scheda.
 - `functions/`: Pages Functions. `_lib/` contiene sessione firmata HMAC, validazione di nome, cognome, testo, valutazione e foto, query e gestione dello stato; `api/reviews` elenca le recensioni pubblicate e accetta invii anonimi con limite tecnico per rete; `api/photos/[id]` serve le immagini da R2; `api/[...path]` risponde 404 agli endpoint rimossi, comprese le vecchie rotte `/api/auth/*`.
 - `schema.sql`, `wrangler.toml`, `package.json`: schema D1, binding locali/remoti e comandi Wrangler. `.dev.vars.example` è il modello delle credenziali locali; `.dev.vars`, `node_modules` e `.wrangler` restano fuori dal repository.
-- `assets/video/`: `presentazione.mp4` (37 s, 720×1280, in apertura), `test-e-colloquio.mp4` (1:01, 600×1066), `criteri-perito-selettore.mp4` (0:46, 478×850), `preparazione-perito-selettore.mp4` (1:03, 576×1024, 13 MB) e `analisi-individuale.mp4` (0:20, 576×1024, 4,4 MB) nella sezione Video; i poster 9:16 sono in `assets/img/video-*.jpg`. I primi due filmati sono tagliati prima delle code con la locandina e il numero di telefono; negli ultimi due il numero è ancora nella fascia in basso, da rimuovere o tagliare prima del lancio.
+- `assets/video/`: 36 filmati usati (presentazione in apertura; 9 schede nella home; 12 Carabinieri; 8 Polizia di Stato; 6 Guardia di Finanza; nessuno in Polizia Penitenziaria), con poster 9:16 in `assets/img/video-*.jpg`. I filmati sono stati ripuliti dal numero: fascia bassa tagliata, card finali coperte o tagliate, `09` ridotto a 17 s e `33` a 62 s; `01` e `34` esclusi. `test-e-colloquio.mp4` e `criteri-perito-selettore.mp4` restano come archivio non collegato.
 - `assets/vendor/`: Lenis 1.3.27 (MIT) e GSAP 3.15.1 (licenza Standard «No Charge»), copie locali senza CDN; versioni, fonti e licenze in `NOTICE.md` e `LICENSE-lenis.txt`.
 - `assets/JS/whatsapp.mjs`: valida il numero e codifica il messaggio con `encodeURIComponent`.
 - `tests/`: verificano numero e link WhatsApp, indicizzazione e canonical delle pagine pubbliche, `robots.txt` e `sitemap.xml`, il modulo pubblico delle recensioni, assenza di prezzi e link vuoti, un solo `h1` per pagina, `main`, skip link e assenza di `id` duplicati.
@@ -90,7 +90,7 @@ Regole tecniche:
 
 - Ogni azione WhatsApp usa `<a href="https://wa.me/393277897381?text=…">` con `data-wa="chiave"`. L'href statico garantisce il funzionamento senza JavaScript; `site.js` lo rigenera dal modulo dei contenuti. I test falliscono se non sono allineati.
 - Percorsi relativi per asset e navigazione (`assets/...` dalla homepage, `../assets/...` dalle pagine interne): il sito deve funzionare sia dalla radice sia dalla sottocartella `/vinciconcorsi/` di GitHub Pages. Nessun `href`/`src` che inizi con `/` e nessun `url("/assets/...")` nel CSS.
-- CSS e JavaScript si caricano con un parametro di versione: `assets/CSS/style.css?v=20261123-8` e `assets/JS/site.js?v=20261123-8` (`../assets/...?v=20261123-8` dalle pagine interne). GitHub Pages serve gli asset con dieci minuti di cache e senza il parametro un telefono può continuare a usare il CSS o il JavaScript vecchio. **A ogni modifica di `assets/CSS/style.css` o `assets/JS/site.js` alzare la versione in tutte e quattro le pagine HTML**, con lo stesso valore ovunque: la data del giorno in forma `?v=AAAAMMGG` (a più modifiche nello stesso giorno, `?v=AAAAMMGG-2`, `-3`…). `content.js` e `whatsapp.mjs` sono importati da `site.js` con un URL proprio: se cambiano, aggiungere lo stesso `?v=` ai loro import in `site.js`.
+- CSS e JavaScript si caricano con un parametro di versione: `assets/CSS/style.css?v=20261204` e `assets/JS/site.js?v=20261204` (`../assets/...?v=20261204` dalle pagine interne). GitHub Pages serve gli asset con dieci minuti di cache e senza il parametro un telefono può continuare a usare il CSS o il JavaScript vecchio. **A ogni modifica di `assets/CSS/style.css` o `assets/JS/site.js` alzare la versione in tutte le pagine HTML**, con lo stesso valore ovunque: la data del giorno in forma `?v=AAAAMMGG` (a più modifiche nello stesso giorno, `?v=AAAAMMGG-2`, `-3`…). `content.js` e `whatsapp.mjs` sono importati da `site.js` con un URL proprio: se cambiano, aggiungere lo stesso `?v=` ai loro import in `site.js`.
 - Il numero WhatsApp non compare come testo né come link `tel:`: resta solo negli href dei link `wa.me`. Il test controlla che non torni visibile.
 - Il contenuto deve restare leggibile e navigabile senza JavaScript. Non introdurre testi vecchi nell'HTML.
 - Niente framework, build, CMS o dipendenze non necessarie. L'unico backend è quello delle recensioni (`functions/`, Cloudflare Pages Functions con D1 e R2); le sole librerie restano Lenis e GSAP in `assets/vendor`, copiati in locale e senza CDN.
@@ -160,6 +160,7 @@ Incorporare i dati approvati; validare catalogo, contatti, gruppi, video e socia
 
 ## Decisioni registrate
 
+- 04/12/2026 · Video dei corpi: ripuliti i filmati Files.fm dal numero in sovrimpressione (taglio della fascia bassa, copertura delle card finali, `09` a 17 s e `33` a 62 s), esclusi `01` e `34`. La home usa nove schede; Carabinieri ne ha dodici (incluso `16` sulla professione militare), Polizia di Stato otto, Guardia di Finanza sei, Polizia Penitenziaria nessuna. Nuovo carosello nelle sezioni «Video e social» dei tre corpi, con testi e poster dedicati; `?v=20261204`.
 - 16/11/2026 · Stack: anteprima statica senza build, contenuto in HTML e JavaScript di miglioramento progressivo; nessun framework.
 - 16/11/2026 · Direzione grafica: avorio, antracite, vermiglio, verde solo WhatsApp; Bricolage Grotesque + Instrument Sans + Instrument Serif; artwork «Scala V»; sezione scura unica.
 - 16/11/2026 · Perimetro prodotto: un manuale reale (Carabinieri), richieste di informazioni per gli altri due corpi; nessun prezzo pubblicato.

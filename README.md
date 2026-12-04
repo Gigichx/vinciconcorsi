@@ -98,7 +98,7 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 - Le recensioni inviate dal pubblico non richiedono account e sono pubbliche appena inviate: non esiste approvazione. Il modulo raccoglie nome, cognome, valutazione, testo e fino a tre foto; le foto sono ridimensionate nel browser e i dati EXIF non partono. Per limitare gli abusi c'è un campo esca e un massimo di tre invii al giorno per impronta di rete (non l'IP). Le recensioni si rimuovono su richiesta o d'ufficio.
 - Il numero di telefono non è mostrato come testo: ogni contatto passa dal pulsante WhatsApp.
 - Quattro manuali confermati, uno per corpo (Carabinieri, Polizia di Stato, Guardia di Finanza, Polizia Penitenziaria), con le copertine reali dell'edizione novembre 2026 in `assets/img/manuali/`. Prezzo e disponibilità restano su WhatsApp.
-- Cinque video locali, senza embed di terzi: la presentazione in apertura e, nella sezione Video, «Test e colloquio», «I sei criteri del perito», «Preparazione e perito» e «Analisi individuale». I canali social reali sono collegati, i contenuti riservati non sono pubblicati.
+- Video locali, senza embed di terzi: la presentazione in apertura; nove schede nella home; dodici in Carabinieri (incluso il video sulla professione militare); otto in Polizia di Stato; sei in Guardia di Finanza; nessun video dedicato in Polizia Penitenziaria. I canali social reali sono collegati, i contenuti riservati non sono pubblicati.
 - I gruppi sono quattro, uno per corpo; restano community di Vinciconcorsi, non canali ufficiali dei Corpi. L'ingresso è su richiesta e approvato dal preparatore.
 - Le copertine dei manuali sono quelle fornite dal cliente per l'edizione novembre 2026, non proposte grafiche.
 
