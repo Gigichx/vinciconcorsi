@@ -35,6 +35,14 @@ Per fermare il server: `Ctrl+C`.
 
 ## Deploy
 
+### Automatico
+
+Ogni push su `main` avvia `.github/workflows/deploy-cloudflare.yml`: esegue i test e pubblica con lo stesso `scripts/deploy.sh` del deploy manuale. Il workflow carica il bundle delle Functions e usa il progetto Pages esistente, quindi i binding D1 (`DB`) e R2 (`FILES`) restano quelli già configurati.
+
+Serve una volta sola il secret `CLOUDFLARE_API_TOKEN` nelle impostazioni GitHub del repository, con permesso **Account → Cloudflare Pages → Edit** per l'account del progetto. L'account ID è già nel workflow; si può sovrascrivere con la variabile `CLOUDFLARE_ACCOUNT_ID`. Finché il token manca, il job si ferma prima del deploy con un errore esplicito.
+
+### Manuale
+
 ```sh
 export CLOUDFLARE_ACCOUNT_ID=3eb6edfefd7821715fb6dd9c8b3af582
 npm run deploy
