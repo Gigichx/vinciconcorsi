@@ -13,8 +13,10 @@ mkdir -p "$OUT"
 # ciò che deve essere raggiungibile dal sito.
 rsync -a "$ROOT/" "$OUT/" \
   --exclude '.git' \
+  --exclude '.github' \
   --exclude '.gitignore' \
   --exclude '.deploy' \
+  --exclude '_site' \
   --exclude '.preview-shots' \
   --exclude '.cloud-attachments' \
   --exclude 'tests' \

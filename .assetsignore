@@ -1,5 +1,7 @@
 .git
+.github
 .gitignore
+.deploy
 .preview-shots
 .cloud-attachments
 functions
@@ -18,3 +20,4 @@ CLAUDE.md
 NOTICE.md
 LICENSE-lenis.txt
 .assetsignore
+_site
