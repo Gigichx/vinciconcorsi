@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#f2f4f7">
+    <title>Area riservata — ConcorsiMind</title>
+    <link rel="stylesheet" href="../assets/CSS/admin.css?v=20261210">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Salta al contenuto</a>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Accesso -->
+      <section class="access" data-view="access">
+        <div class="access-card">
+          <p class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 2.4 16.4 4.6v5.1c0 3.6-2.6 6.4-6.4 7.9-3.8-1.5-6.4-4.3-6.4-7.9V4.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand-name">ConcorsiMind</span>
+          </p>
+
+          <h1 class="access-title">Area riservata</h1>
+          <p class="access-lede">Accedi per caricare i video nei caroselli del sito.</p>
+          <hr class="rule">
+
+          <form class="form" data-login-form>
+            <label class="field">Utente
+              <input name="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+            </label>
+            <label class="field">Password
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <p class="status" data-login-status role="status"></p>
+            <button class="btn btn-primary btn-block" type="submit">Entra</button>
+          </form>
+
+          <p class="access-foot">Accesso consentito solo all'amministratore.</p>
+        </div>
+        <p class="access-url">concorsimind.com / area riservata</p>
+      </section>
+
+      <!-- Dashboard -->
+      <section class="panel" data-view="panel" hidden>
+        <header class="topbar">
+          <p class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 2.4 16.4 4.6v5.1c0 3.6-2.6 6.4-6.4 7.9-3.8-1.5-6.4-4.3-6.4-7.9V4.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand-name">ConcorsiMind</span>
+            <span class="brand-sub">Admin video</span>
+          </p>
+          <div class="me">
+            <span class="me-name" data-user-name></span>
+            <span class="avatar" data-avatar aria-hidden="true">S</span>
+            <button class="btn btn-ghost" type="button" data-logout>Esci</button>
+          </div>
+        </header>
+
+        <div class="wrap">
+          <header class="hello">
+            <h1>Ciao <span data-user-first>Salvatore</span></h1>
+            <p>Da qui carichi i video dei caroselli: scegli la sezione, scrivi un titolo breve e controlla l'anteprima prima di pubblicare.</p>
+          </header>
+
+          <section class="block" aria-labelledby="sections-title">
+            <h2 class="block-title" id="sections-title">Sezioni del sito</h2>
+            <ul class="section-grid" data-sections></ul>
+          </section>
+
+          <section class="block" aria-labelledby="recent-title">
+            <h2 class="block-title" id="recent-title">Ultimi video caricati</h2>
+            <p class="empty" data-empty hidden>Nessun video caricato. Scegli una sezione qui sopra per iniziare.</p>
+            <ul class="video-list" data-video-list></ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- Caricamento -->
+      <section class="panel" data-view="upload" hidden>
+        <header class="topbar">
+          <p class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 2.4 16.4 4.6v5.1c0 3.6-2.6 6.4-6.4 7.9-3.8-1.5-6.4-4.3-6.4-7.9V4.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand-name">ConcorsiMind</span>
+            <span class="brand-sub">Admin video</span>
+          </p>
+          <button class="btn btn-ghost" type="button" data-logout>Esci</button>
+        </header>
+
+        <div class="wrap">
+          <button class="back" type="button" data-back>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            Torna alla dashboard
+          </button>
+
+          <header class="hello">
+            <h1 data-upload-title>Vuoi inserire un nuovo video?</h1>
+            <p data-upload-sub>Stai lavorando su: Carabinieri</p>
+          </header>
+
+          <form class="upload-grid" data-upload-form>
+            <div class="upload-col">
+              <div class="card">
+                <h2 class="card-title">1. Scegli il video</h2>
+                <label class="drop" data-drop>
+                  <input type="file" accept="video/mp4,video/quicktime,video/webm" data-file hidden>
+                  <span class="drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" width="22" height="22" focusable="false"><path d="M10 14V4m0 0L6 8m4-4 4 4M3.5 13v2.5h13V13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="drop-title">Trascina qui il file o scegli dal computer</span>
+                  <span class="drop-sub">MP4, MOV o WebM · massimo 25 MB</span>
+                  <span class="btn btn-secondary">Scegli file</span>
+                </label>
+                <p class="status" data-file-status role="status"></p>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">2. Descrivi il video</h2>
+
+                <label class="field">Sezione del carosello
+                  <select name="section" data-section required>
+                    <option value="carabinieri">Carabinieri</option>
+                    <option value="polizia-di-stato">Polizia di Stato</option>
+                    <option value="guardia-di-finanza">Guardia di Finanza</option>
+                    <option value="polizia-penitenziaria">Polizia Penitenziaria</option>
+                    <option value="generali">Video generici</option>
+                  </select>
+                </label>
+
+                <label class="field">Titolo del video
+                  <input name="title" type="text" maxlength="180" required placeholder="Es. Come si svolge la prova di efficienza fisica" data-title>
+                </label>
+                <p class="hint"><span>Una frase breve: compare sotto il video.</span><span data-title-count>0/180</span></p>
+
+                <label class="field">Descrizione (facoltativa)
+                  <textarea name="description" rows="3" maxlength="300" placeholder="Due righe sul contenuto del video."></textarea>
+                </label>
+              </div>
+
+              <div class="actions">
+                <button class="btn btn-primary" type="submit">Pubblica nel carosello</button>
+                <button class="btn btn-ghost" type="button" data-cancel>Annulla</button>
+                <p class="note">Niente viene pubblicato finché non premi «Pubblica nel carosello».</p>
+                <p class="status" data-upload-status role="status"></p>
+              </div>
+            </div>
+
+            <aside class="preview" aria-label="Anteprima nel carosello">
+              <div class="preview-head">
+                <span>Anteprima nel carosello</span>
+                <span class="preview-ratio">9:16</span>
+              </div>
+              <div class="preview-card">
+                <div class="preview-screen">
+                  <video data-preview playsinline muted preload="metadata"></video>
+                  <p class="preview-empty" data-preview-empty>Qui compare il video scelto.</p>
+                </div>
+                <span class="tag" data-preview-tag>Carabinieri</span>
+                <p class="preview-caption" data-preview-caption>Il titolo che scrivi compare qui sotto il video.</p>
+                <p class="note">Anteprima indicativa del formato 9:16.</p>
+              </div>
+            </aside>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="../assets/JS/admin.js?v=20261210"></script>
+  </body>
+</html>

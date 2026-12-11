@@ -103,39 +103,61 @@ function setupNavCurrent() {
 /**
  * Video delle schede: il tasto sopra il poster avvia la riproduzione e mette in
  * pausa gli altri video della pagina. Senza JavaScript restano i comandi nativi.
+ * Gli eventi sono delegati: valgono anche per le schede aggiunte dopo, cioè per
+ * i video caricati dall'area riservata.
  */
 function setupVideoCards() {
-  const buttons = [...document.querySelectorAll("[data-video-play]")];
-  if (!buttons.length) return;
+  if (!document.querySelector("[data-video-play]")) return;
 
-  const videos = [...document.querySelectorAll("video")];
   const pauseOthers = (current) => {
-    for (const video of videos) {
+    for (const video of document.querySelectorAll("video")) {
       if (video !== current && !video.paused) video.pause();
     }
   };
 
-  for (const button of buttons) {
-    const card = button.closest(".video-card");
-    const video = card && card.querySelector("video");
-    if (!video) continue;
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-video-play]");
+    if (!button) return;
+    const video = button.closest(".video-card")?.querySelector("video");
+    if (!video) return;
+    pauseOthers(video);
+    video.play();
+  });
 
-    button.addEventListener("click", () => {
+  document.addEventListener(
+    "play",
+    (event) => {
+      const video = event.target;
+      if (!(video instanceof HTMLVideoElement)) return;
       pauseOthers(video);
-      video.play();
-    });
-    video.addEventListener("play", () => {
-      pauseOthers(video);
-      button.hidden = true;
-    });
-    video.addEventListener("pause", () => {
-      button.hidden = false;
-    });
-    video.addEventListener("ended", () => {
+      const button = video.closest(".video-card")?.querySelector("[data-video-play]");
+      if (button) button.hidden = true;
+    },
+    true,
+  );
+
+  document.addEventListener(
+    "pause",
+    (event) => {
+      const video = event.target;
+      if (!(video instanceof HTMLVideoElement)) return;
+      const button = video.closest(".video-card")?.querySelector("[data-video-play]");
+      if (button) button.hidden = false;
+    },
+    true,
+  );
+
+  document.addEventListener(
+    "ended",
+    (event) => {
+      const video = event.target;
+      if (!(video instanceof HTMLVideoElement)) return;
       video.currentTime = 0;
-      button.hidden = false;
-    });
-  }
+      const button = video.closest(".video-card")?.querySelector("[data-video-play]");
+      if (button) button.hidden = false;
+    },
+    true,
+  );
 }
 
 /**
@@ -258,6 +280,81 @@ function setupVideoCarousel() {
 }
 
 /**
+ * Video caricati dall'area riservata: diventano le prime schede del carosello
+ * della sezione indicata in `data-videos-feed`. Senza JavaScript restano le
+ * schede già nell'HTML.
+ */
+async function loadCarouselVideos() {
+  const grid = document.querySelector("[data-videos-feed]");
+  if (!grid) return;
+
+  const feed = grid.dataset.videosFeed;
+  if (!feed) return;
+
+  let items = [];
+  try {
+    const response = await fetch(feed, { headers: { accept: "application/json" } });
+    if (!response.ok) return;
+    ({ videos: items = [] } = await response.json());
+  } catch {
+    return;
+  }
+  if (!Array.isArray(items) || !items.length) return;
+
+  const base = feed.split("?")[0];
+
+  for (const item of [...items].reverse()) {
+    const card = document.createElement("figure");
+    card.className = "video-card";
+
+    const screen = document.createElement("div");
+    screen.className = "video-card-screen";
+
+    const video = document.createElement("video");
+    video.className = "video-card-media";
+    video.preload = "metadata";
+    video.controls = true;
+    video.playsInline = true;
+    if (item.hasPoster) {
+      video.poster = `${base}/${encodeURIComponent(item.id)}?poster=1`;
+    }
+
+    const source = document.createElement("source");
+    source.src = `${base}/${encodeURIComponent(item.id)}`;
+    source.type = "video/mp4";
+    video.append(source, "Il tuo browser non riproduce questo video.");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "video-card-play";
+    button.setAttribute("data-video-play", "");
+    button.setAttribute("aria-label", `Riproduci il video: ${item.title}`);
+    button.innerHTML =
+      '<svg viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>';
+
+    screen.append(video, button);
+
+    const caption = document.createElement("figcaption");
+    caption.className = "video-card-caption";
+
+    const title = document.createElement("span");
+    title.className = "video-card-title";
+    title.textContent = item.title;
+
+    const meta = document.createElement("span");
+    meta.className = "video-card-meta";
+    const date = new Date(item.createdAt);
+    meta.textContent = Number.isNaN(date.getTime())
+      ? "Caricato dall'area riservata"
+      : `Nuovo · ${date.toLocaleDateString("it-IT", { day: "numeric", month: "long" })}`;
+
+    caption.append(title, meta);
+    card.append(screen, caption);
+    grid.prepend(card);
+  }
+}
+
+/**
  * Selettore della homepage: due scelte e il link WhatsApp cambia messaggio.
  * Senza JavaScript il blocco resta nascosto e valgono i pulsanti statici.
  */
@@ -291,6 +388,7 @@ setupVideoCards();
 setupNavCurrent();
 setupRouter();
 setupVideoCarousel();
+loadCarouselVideos();
 setupReviews();
 setupReveal();
 setupSmoothScroll();

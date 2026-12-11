@@ -59,7 +59,7 @@ test("le pagine pubbliche sono indicizzabili, con canonical e senza prezzi", () 
   for (const page of publicPages) {
     const html = readPage(page);
     assert.match(html, /<meta name="robots" content="index, follow">/, page);
-    assert.match(html, /<link rel="canonical" href="https:\/\/vinciconcorsi\.com/, page);
+    assert.match(html, /<link rel="canonical" href="https:\/\/concorsimind\.com/, page);
     assert.match(html, /<meta property="og:title"/, page);
     assert.match(html, /application\/ld\+json/, page);
     assert.doesNotMatch(html, /href="#"/, `${page}: link vuoto`);
@@ -86,13 +86,13 @@ test("il modulo delle recensioni non usa Google e accetta nome, cognome e foto",
 test("robots.txt e sitemap.xml elencano le pagine giuste", () => {
   const robots = readFileSync(new URL("../robots.txt", import.meta.url), "utf8");
   const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
-  assert.match(robots, /Sitemap: https:\/\/vinciconcorsi\.com\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/concorsimind\.com\/sitemap\.xml/);
   for (const url of [
-    "https://vinciconcorsi.com/",
-    "https://vinciconcorsi.com/carabinieri/",
-    "https://vinciconcorsi.com/polizia-di-stato/",
-    "https://vinciconcorsi.com/guardia-di-finanza/",
-    "https://vinciconcorsi.com/polizia-penitenziaria/",
+    "https://concorsimind.com/",
+    "https://concorsimind.com/carabinieri/",
+    "https://concorsimind.com/polizia-di-stato/",
+    "https://concorsimind.com/guardia-di-finanza/",
+    "https://concorsimind.com/polizia-penitenziaria/",
   ]) {
     assert.ok(sitemap.includes(url), `manca ${url}`);
   }

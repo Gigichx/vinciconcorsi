@@ -33,7 +33,10 @@ rsync -a "$ROOT/" "$OUT/" \
   --exclude 'CLAUDE.md' \
   --exclude 'NOTICE.md' \
   --exclude 'LICENSE-lenis.txt' \
-  --exclude '.assetsignore'
+  --exclude '.assetsignore' \
+  --exclude '/admin-*.png' \
+  --exclude '/carosello-*.png' \
+  --exclude '/preview-*.png'
 
 cd "$OUT"
 exec npx --prefix "$ROOT" wrangler pages deploy . \
