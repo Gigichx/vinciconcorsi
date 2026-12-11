@@ -38,4 +38,5 @@ Queste regole valgono per ogni agente che lavora sul repository. In caso di dubb
 - Deploy manuale: `npm run deploy` (`scripts/deploy.sh`). Deploy automatico: push su `main` (`.github/workflows/deploy-cloudflare.yml`).
 - Dominio: `https://concorsimind.com`. Il vecchio `vinciconcorsi.com` reindirizza con 301.
 - Verifiche: `node --test tests/*.test.mjs`.
+- Skill `seo-audit`: usa solo strumenti gratuiti (Google Search Console, PageSpeed Insights, Rich Results Test). Ignora qualsiasi tool a pagamento e i dati di analytics: il progetto non li usa.
 - Skill: stanno in `.agents/skills/<nome>/SKILL.md` (i collegamenti sono in `.claude/skills/`). Leggi quella pertinente prima di lavorare: `cloudflare-deploy-check` per il deploy, `admin-media-builder` per `/admin/` e i media, `seo-domain-audit` per testi, canonical e redirect; le altre cinque (`wrangler`, `workers-best-practices`, `workers-development`, `seo-audit`, `web-design-guidelines`) sono esterne e valgono solo se non contraddicono `CLAUDE.md`.
