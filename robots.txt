@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 Disallow: /recensioni-admin/
 
-Sitemap: https://vinciconcorsi.com/sitemap.xml
+Sitemap: https://concorsimind.com/sitemap.xml

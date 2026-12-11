@@ -22,4 +22,4 @@ binding = "FILES"
 bucket_name = "vinciconcorsi-reviews"
 
 [vars]
-APP_ORIGIN = "https://vinciconcorsi.com"
+APP_ORIGIN = "https://concorsimind.com"

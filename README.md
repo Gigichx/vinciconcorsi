@@ -1,4 +1,4 @@
-# Vinciconcorsi
+# ConcorsiMind
 
 Anteprima in italiano con homepage e quattro percorsi dedicati a Carabinieri, Polizia di Stato, Guardia di Finanza e Polizia Penitenziaria. Il sito resta statico — HTML, CSS e JavaScript, nessun framework e nessuna build — con un'eccezione: le recensioni usano Cloudflare Pages Functions, un database D1 e un bucket R2.
 
@@ -24,12 +24,12 @@ Così il form delle recensioni resta chiuso: le API non esistono e la pagina fun
 Serve Node e una volta sola `npm install`; poi:
 
 ```sh
-cp .dev.vars.example .dev.vars   # inserisci SESSION_SECRET
+cp .dev.vars.example .dev.vars   # inserisci SESSION_SECRET, ADMIN_USER e ADMIN_PASSWORD
 npm run db:local                 # crea le tabelle D1 locali
 npm run dev                      # http://localhost:8788
 ```
 
-Il server è Wrangler: serve il sito con le Functions, il database e l'archivio foto locali. `.dev.vars` non si committa e contiene solo `SESSION_SECRET` (il salt dell'impronta antispam).
+Il server è Wrangler: serve il sito con le Functions, il database, l'archivio foto e i video locali. `.dev.vars` non si committa e contiene `SESSION_SECRET` (il salt delle impronte), `ADMIN_USER` e `ADMIN_PASSWORD` per l'area riservata.
 
 Per fermare il server: `Ctrl+C`.
 
@@ -72,7 +72,8 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 - `assets/JS/site.js`: miglioramento progressivo — menu mobile accessibile, scorrimento fluido (Lenis), ingresso delle sezioni (GSAP, con fallback CSS), rigenerazione dei link WhatsApp dai contenuti.
 - `assets/JS/reviews.js`: carosello orizzontale delle recensioni e modulo pubblico senza account (nome, cognome, stelle, testo e fino a tre foto); la card nuova entra subito dopo l'invio.
 - Pagine dei corpi: hero, materiali, gruppo, video/social e contatto finale. Il blocco canali riusa il componente della homepage; i contenuti specifici del corpo sono gli unici a variare.
-- `functions/`: Cloudflare Pages Functions. Invio e lettura delle recensioni (`/api/reviews`), foto (`/api/photos/:id`) e risposta 404 per gli endpoint rimossi (`/api/*`).
+- `functions/`: Cloudflare Pages Functions. Invio e lettura delle recensioni (`/api/reviews`), foto (`/api/photos/:id`), area riservata (`/api/admin/*`), video pubblicati (`/api/videos`, `/api/videos/:id`) e risposta 404 per gli endpoint rimossi (`/api/*`).
+- `admin/`: area riservata con accesso, dashboard delle cinque sezioni e caricamento video fino a 25 MB, con anteprima 9:16. `noindex` e chiusa in `robots.txt`. I video caricati entrano nel carosello della sezione scelta: oggi è collegata la pagina Carabinieri.
 - `schema.sql`: tabelle D1 delle recensioni (testo, valutazione da 1 a 5, stato sempre `approved`) e delle foto.
 - `wrangler.toml`: binding D1 e R2 per lo sviluppo e il deploy.
 - `privacy/index.html`: informativa sulle recensioni, collegata dal footer e dal form. Spiega che cosa viene pubblicato con l'invio anonimo, dove restano i dati e come chiedere la rimozione.
@@ -107,12 +108,12 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 - Il numero di telefono non è mostrato come testo: ogni contatto passa dal pulsante WhatsApp.
 - Quattro manuali confermati, uno per corpo (Carabinieri, Polizia di Stato, Guardia di Finanza, Polizia Penitenziaria), con le copertine reali dell'edizione novembre 2026 in `assets/img/manuali/`. Prezzo e disponibilità restano su WhatsApp.
 - Video locali, senza embed di terzi: la presentazione in apertura; nove schede nella home; dodici in Carabinieri (incluso il video sulla professione militare); otto in Polizia di Stato; sei in Guardia di Finanza; nessun video dedicato in Polizia Penitenziaria. I canali social reali sono collegati, i contenuti riservati non sono pubblicati.
-- I gruppi sono quattro, uno per corpo; restano community di Vinciconcorsi, non canali ufficiali dei Corpi. L'ingresso è su richiesta e approvato dal preparatore.
+- I gruppi sono quattro, uno per corpo; restano community di ConcorsiMind, non canali ufficiali dei Corpi. L'ingresso è su richiesta e approvato dal preparatore.
 - Le copertine dei manuali sono quelle fornite dal cliente per l'edizione novembre 2026, non proposte grafiche.
 
 ## Recensioni
 
-Il modulo non richiede account: chi scrive inserisce nome, cognome, valutazione, testo e fino a tre foto. La recensione è pubblica appena inviata: non c'è approvazione, non c'è coda di moderazione e non c'è un'area riservata.
+Il modulo non richiede account: chi scrive inserisce nome, cognome, valutazione, testo e fino a tre foto. La recensione è pubblica appena inviata: non c'è approvazione e non c'è coda di moderazione. L'area riservata serve solo ai video, non alle recensioni.
 
 - Testi in D1, foto in R2; le foto sono pubbliche insieme alla recensione.
 - Limite tecnico: tre invii nelle 24 ore per impronta di rete, più un campo esca antispam.
