@@ -31,6 +31,8 @@ rsync -a "$ROOT/" "$OUT/" \
   --exclude 'package-lock.json' \
   --exclude 'README.md' \
   --exclude 'CLAUDE.md' \
+  --exclude 'AGENTS.md' \
+  --exclude '.agents' \
   --exclude 'NOTICE.md' \
   --exclude 'LICENSE-lenis.txt' \
   --exclude '.assetsignore' \
