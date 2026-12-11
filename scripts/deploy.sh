@@ -40,7 +40,8 @@ rsync -a "$ROOT/" "$OUT/" \
   --exclude '.assetsignore' \
   --exclude '/admin-*.png' \
   --exclude '/carosello-*.png' \
-  --exclude '/preview-*.png'
+  --exclude '/preview-*.png' \
+  --exclude '/production-*.png'
 
 cd "$OUT"
 exec npx --prefix "$ROOT" wrangler pages deploy . \

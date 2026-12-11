@@ -56,7 +56,11 @@ jobs:
             --exclude 'skills-lock.json' \
             --exclude 'NOTICE.md' \
             --exclude 'LICENSE-lenis.txt' \
-            --exclude '.assetsignore'
+            --exclude '.assetsignore' \
+            --exclude '/admin-*.png' \
+            --exclude '/carosello-*.png' \
+            --exclude '/preview-*.png' \
+            --exclude '/production-*.png'
 
           echo "Contenuto pubblicato:"
           find _site -maxdepth 1 -mindepth 1 -printf '%f\n' | sort
