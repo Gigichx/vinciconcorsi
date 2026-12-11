@@ -31,12 +31,17 @@ rsync -a "$ROOT/" "$OUT/" \
   --exclude 'package-lock.json' \
   --exclude 'README.md' \
   --exclude 'CLAUDE.md' \
+  --exclude 'AGENTS.md' \
+  --exclude '.agents' \
+  --exclude '.claude' \
+  --exclude 'skills-lock.json' \
   --exclude 'NOTICE.md' \
   --exclude 'LICENSE-lenis.txt' \
   --exclude '.assetsignore' \
   --exclude '/admin-*.png' \
   --exclude '/carosello-*.png' \
-  --exclude '/preview-*.png'
+  --exclude '/preview-*.png' \
+  --exclude '/production-*.png'
 
 cd "$OUT"
 exec npx --prefix "$ROOT" wrangler pages deploy . \
