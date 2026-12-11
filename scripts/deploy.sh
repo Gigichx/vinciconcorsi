@@ -33,6 +33,8 @@ rsync -a "$ROOT/" "$OUT/" \
   --exclude 'CLAUDE.md' \
   --exclude 'AGENTS.md' \
   --exclude '.agents' \
+  --exclude '.claude' \
+  --exclude 'skills-lock.json' \
   --exclude 'NOTICE.md' \
   --exclude 'LICENSE-lenis.txt' \
   --exclude '.assetsignore' \
