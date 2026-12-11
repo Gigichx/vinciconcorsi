@@ -50,10 +50,6 @@ npm run deploy
 
 Lo script copia in `.deploy/` solo ciò che va pubblicato — niente test, configurazioni o segreti — e carica quel contenuto sul progetto Pages `vinciconcorsi`, ramo `main`.
 
-### Anteprima GitHub Pages
-
-Il workflow `.github/workflows/pages.yml` pubblica l'anteprima `https://gigichx.github.io/vinciconcorsi/` senza Jekyll né Docker. Copia in `_site/` solo gli asset del sito: test, Functions, configurazioni e segreti restano fuori.
-
 ## Controlli
 
 ```sh
