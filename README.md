@@ -62,7 +62,7 @@ I test verificano la validazione del numero WhatsApp, la coerenza tra ogni pulsa
 
 ## Struttura
 
-- `index.html` e le quattro cartelle dei percorsi: contenuto completo già in HTML, indicizzabile e con canonical. Le pagine funzionano anche senza JavaScript e usano percorsi relativi, così il sito si apre anche dalla sottocartella GitHub Pages (`/vinciconcorsi/`).
+- `index.html`, le quattro cartelle dei percorsi e le due guide (`preparazione-concorso-polizia-di-stato/`, `colloquio-con-la-commissione/`): contenuto completo già in HTML, indicizzabile e con canonical. Le pagine funzionano anche senza JavaScript e usano percorsi relativi, così il sito si apre anche dalla sottocartella GitHub Pages (`/vinciconcorsi/`).
 - `assets/CSS/style.css`: direzione grafica, componenti, responsive, movimento.
 - `assets/JS/content.js`: numero WhatsApp, messaggi delle azioni e mappa del selettore (`routerKey`). Il testo pubblicato vive nelle pagine HTML.
 - `assets/JS/site.js`: miglioramento progressivo — menu mobile accessibile, scorrimento fluido (Lenis), ingresso delle sezioni (GSAP, con fallback CSS), rigenerazione dei link WhatsApp dai contenuti.
