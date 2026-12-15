@@ -10,6 +10,8 @@ const pages = [
   "polizia-di-stato/index.html",
   "guardia-di-finanza/index.html",
   "polizia-penitenziaria/index.html",
+  "preparazione-concorso-polizia-di-stato/index.html",
+  "colloquio-con-la-commissione/index.html",
   "privacy/index.html",
 ];
 
@@ -93,6 +95,8 @@ test("robots.txt e sitemap.xml elencano le pagine giuste", () => {
     "https://concorsimind.com/polizia-di-stato/",
     "https://concorsimind.com/guardia-di-finanza/",
     "https://concorsimind.com/polizia-penitenziaria/",
+    "https://concorsimind.com/preparazione-concorso-polizia-di-stato/",
+    "https://concorsimind.com/colloquio-con-la-commissione/",
   ]) {
     assert.ok(sitemap.includes(url), `manca ${url}`);
   }

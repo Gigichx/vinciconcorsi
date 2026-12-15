@@ -7,9 +7,9 @@ Questo file è il riferimento operativo del progetto: leggilo prima di pianifica
 Repository: https://github.com/Gigichx/vinciconcorsi
 Lingua del sito e delle comunicazioni: italiano.
 
-## Stato al 4 dicembre 2026
+## Stato al 14 dicembre 2026
 
-Il repository contiene: homepage, quattro pagine dei percorsi e la pagina privacy. Il sito resta statico e senza build (HTML, CSS e JavaScript modulare nativo) con Lenis e GSAP copiati in `assets/vendor`. Alle recensioni si aggiungono Cloudflare Pages Functions per il modulo pubblico, il database D1 dei testi e il bucket R2 delle foto; Wrangler è l'unica dipendenza di sviluppo. Hosting previsto: GitHub + Cloudflare Pages. Non è ancora stato pubblicato nulla e il dominio non è stato toccato.
+Il repository contiene: homepage, quattro pagine dei percorsi, le guide sulla preparazione al concorso in Polizia di Stato e sul colloquio con la commissione, e la pagina privacy. Il sito resta statico e senza build (HTML, CSS e JavaScript modulare nativo) con Lenis e GSAP copiati in `assets/vendor`. Alle recensioni si aggiungono Cloudflare Pages Functions per il modulo pubblico, il database D1 dei testi e il bucket R2 delle foto; Wrangler è l'unica dipendenza di sviluppo. Hosting previsto: GitHub + Cloudflare Pages. Non è ancora stato pubblicato nulla e il dominio non è stato toccato.
 
 Il 16 novembre 2026 il cliente ha confermato i dati elencati sotto e la nuova direzione grafica è stata implementata come proposta da mostrare, non come identità approvata.
 
@@ -63,13 +63,15 @@ Non inventare prezzi, recensioni, risultati, qualifiche, numeri di studenti o pe
 
 ## Architettura
 
-Sei pagine statiche, contenuto completo già nell'HTML:
+Otto pagine statiche, contenuto completo già nell'HTML:
 
 - `index.html` (homepage)
 - `carabinieri/index.html`
 - `polizia-di-stato/index.html`
 - `guardia-di-finanza/index.html`
 - `polizia-penitenziaria/index.html`
+- `preparazione-concorso-polizia-di-stato/index.html` (guida: prove, test psico-attitudinali, colloquio, piano di studio; `Article` + `BreadcrumbList` + `FAQPage`; link alla pagina del corpo e alla guida sul colloquio)
+- `colloquio-con-la-commissione/index.html` (guida: colloquio con la commissione esaminatrice; `Article` + `BreadcrumbList` + `FAQPage`; link alla guida Polizia)
 - `privacy/index.html` (`noindex`: dati pubblicati con il modulo anonimo, conservazione, consenso, rimozione e diritti; nessuna sezione «Titolare del trattamento» dal 02/12/2026)
 
 La pagina dei corpi usa un template coerente (hero, materiali, gruppo, video/social, contatto finale) con contenuti e segno grafico specifici. Non duplicare la homepage né ripetere blocchi di copy identici nelle quattro pagine: se un contenuto è comune, vive nella homepage o in un componente condiviso. Header, footer e fascia di contatto sono l'unica ripetizione ammessa, perché ogni pagina statica deve restare completa senza JavaScript.
@@ -242,5 +244,9 @@ Incorporare i dati approvati; validare catalogo, contatti, gruppi, video e socia
 - 10/12/2026 · Video dell'area riservata nel carosello pubblico: `api/videos` elenca solo i video pubblicati (id, sezione, titolo, descrizione, data, presenza del poster). `site.js` legge `data-videos-feed` sulla griglia e inserisce le schede nuove in testa, con poster, player e titolo; senza JavaScript restano le schede già nell'HTML. Play e pausa passano da eventi delegati, quindi valgono anche per le schede aggiunte dopo. Prima sezione collegata: Carabinieri. `?v=20261210` in tutte le pagine.
 
 - 11/12/2026 · Cambio di nome e dominio: il sito è **ConcorsiMind** e l'indirizzo è `https://concorsimind.com`. Nome e dominio sostituiti in titoli, testi, canonical, Open Graph, dati strutturati, `sitemap.xml`, `robots.txt`, `APP_ORIGIN` e test (11/11). Gli account social restano `@vinciconcorsi` finché il cliente non comunica i nuovi: sono link esterni, non testo del sito. I nomi tecnici delle risorse Cloudflare (progetto Pages `vinciconcorsi`, D1 e bucket `vinciconcorsi-reviews`) restano invariati: rinominarli vuol dire migrare dati e binding, non è un cambio di testo. I filmati restano con il vecchio nome in sovrimpressione, come concordato. `concorsimind.com` e `www.concorsimind.com` sono domini personalizzati del progetto Pages; su `vinciconcorsi.com` due Redirect Rules (301, query conservata) mandano ogni percorso al nuovo dominio. Provato: `/`, `/carabinieri/`, `/admin/` e `/privacy/?x=1` su apex e `www` arrivano alla stessa pagina del nuovo sito con 200. Nella zona `concorsimind.com` una terza regola manda `www` alla radice senza perdere percorso e query: provato `/carabinieri/?x=1` → `https://concorsimind.com/carabinieri/?x=1`.
+
+- 14/12/2026 · Guida `preparazione-concorso-polizia-di-stato/`: prima pagina di contenuto del piano SEO, per «preparazione concorso Polizia di Stato» e «concorso Polizia di Stato come prepararsi». Title 55 caratteri, meta description 152, H1 unico, canonical, Open Graph `article`, JSON-LD `Article` + `BreadcrumbList` + `FAQPage` con sei domande visibili. I dati su prove, punteggi e soglie restano nel bando: nessun numero inventato. Link a `/polizia-di-stato/`; il colloquio rimanda a `/#metodo` finché non esiste la guida dedicata. Nella stessa data il title della home scende a 52 caratteri (`og:title` allineato). Test aggiornati con la nuova pagina: 11/11. Resa verificata con Wrangler a 390 e 1440 px. Non è ancora in `sitemap.xml` e non è linkata dalle pagine dei corpi: da fare al deploy.
+
+- 15/12/2026 · Guida `colloquio-con-la-commissione/`: `Article` + `BreadcrumbList` (due livelli) + `FAQPage` con sei domande visibili, date 2026-12-15. Title 58 caratteri, description 155. Contenuti: conversazione, cosa conta, preparazione a voce alta, domande di esempio (dichiarate non ufficiali), errori. Nessun dato su durate o criteri: rimanda al bando. Link bidirezionale con `preparazione-concorso-polizia-di-stato/` (sostituito `/#metodo`) e link alla guida aggiunto nella pagina `polizia-di-stato/`. `sitemap.xml` aggiornata con le due guide (Polizia: `lastmod` 2026-12-14; colloquio: `lastmod` 2026-12-15; priorità 0.8). Resa della guida colloquio verificata con Wrangler a 390 e 1440 px. Test: 11/11.
 
 Da registrare quando confermate: identità visiva approvata, gestione video, dominio e processo di deploy, perimetro del lancio, dati legali.
